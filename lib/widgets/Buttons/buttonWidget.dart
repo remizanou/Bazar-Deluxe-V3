@@ -37,6 +37,11 @@ class ButtonWidget extends StatelessWidget {
   final Color? foregroundColor;
   final Color? borderColor;
 
+  /// Couleurs explicites de l'état désactivé (onPressed == null ou isLoading).
+  /// Par défaut : comportement historique du bouton global.
+  final Color? disabledBackgroundColor;
+  final Color? disabledForegroundColor;
+
   final double? radiusValue;
   final double? fontSize;
   final double? height;
@@ -55,6 +60,8 @@ class ButtonWidget extends StatelessWidget {
     this.backgroundColor,
     this.foregroundColor,
     this.borderColor,
+    this.disabledBackgroundColor,
+    this.disabledForegroundColor,
     this.radiusValue,
     this.fontSize,
     this.height,
@@ -102,7 +109,8 @@ class ButtonWidget extends StatelessWidget {
     if (borderColor != null) return BorderSide(color: borderColor!, width: 1.5);
     if (variant == ButtonVariant.outline) {
       return BorderSide(
-        color: borderColor ?? (enabled ? primaryColor : const Color(0xFFE3EAF0)),
+        color:
+            borderColor ?? (enabled ? primaryColor : const Color(0xFFE3EAF0)),
         width: 1.5,
       );
     }
@@ -123,10 +131,13 @@ class ButtonWidget extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: bg,
           foregroundColor: fg,
-          disabledBackgroundColor: bg,
-          disabledForegroundColor: fg,
+          disabledBackgroundColor: disabledBackgroundColor ?? bg,
+          disabledForegroundColor: disabledForegroundColor ?? fg,
           elevation: 0,
-          padding: EdgeInsets.symmetric(horizontal: paddind ?? 20, vertical: 12),
+          padding: EdgeInsets.symmetric(
+            horizontal: paddind ?? 20,
+            vertical: 12,
+          ),
           side: _side(enabled),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(radiusValue ?? 14),
@@ -136,10 +147,7 @@ class ButtonWidget extends StatelessWidget {
             ? SizedBox(
                 width: 22,
                 height: 22,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.5,
-                  color: fg,
-                ),
+                child: CircularProgressIndicator(strokeWidth: 2.5, color: fg),
               )
             : Row(
                 mainAxisSize: MainAxisSize.min,

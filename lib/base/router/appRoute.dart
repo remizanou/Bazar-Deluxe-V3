@@ -1,9 +1,12 @@
 import 'package:bazar_deluxe_v3/base/router/customPageRoute.dart';
 import 'package:bazar_deluxe_v3/pages/AccountPage/AccountPage.dart';
+import 'package:bazar_deluxe_v3/pages/AnnouncementPage/AnnouncementPage.dart';
 import 'package:bazar_deluxe_v3/pages/CartPage/CartPage.dart';
 import 'package:bazar_deluxe_v3/pages/HomePage/HomePage.dart';
 import 'package:bazar_deluxe_v3/pages/ProductDetailPage/ProductDetailPage.dart';
 import 'package:bazar_deluxe_v3/pages/PublishPage/PublishPage.dart';
+import 'package:bazar_deluxe_v3/pages/PublishPage/PublishPreviewPage.dart';
+import 'package:bazar_deluxe_v3/pages/PublishPage/PublishSuccessPage.dart';
 import 'package:bazar_deluxe_v3/pages/SearchPage/SearchPage.dart';
 import 'package:flutter/widgets.dart';
 
@@ -35,6 +38,19 @@ class AppRouter {
 
       case PublishPage.id:
         return CustomPageRoute(builder: (_) => const PublishPage());
+
+      case PublishPreviewPage.id:
+        // arguments : typeId, title, category, price, description, photos
+        return CustomPageRoute(
+          builder: (_) => const PublishPreviewPage(),
+          settings: settings,
+        );
+
+      case PublishSuccessPage.id:
+        return CustomPageRoute(builder: (_) => const PublishSuccessPage());
+
+      case AnnouncementPage.id:
+        return CustomPageRoute(builder: (_) => const AnnouncementPage());
 
       default:
         return CustomPageRoute(builder: (_) => const HomePage());

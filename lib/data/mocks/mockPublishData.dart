@@ -1,11 +1,97 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../base/Consts/strings.dart';
 import '../../models/objectModel.dart';
+import '../../models/publishTypeModel.dart';
 
 /// ─── Données fictives : page Publier (annonce en 3 étapes) ─────────────────
 class MockPublishData {
   MockPublishData._();
 
   /// Étapes du formulaire
-  static const List<String> steps = ["1. Infos", "2. Prix", "3. Publication"];
+  static const List<String> steps = [publishStep1, publishStep2, publishStep3];
+
+  /// Types d'annonce proposés à la première étape.
+  /// Les catégories et libellés reprennent les maquettes physique,
+  /// numérique et service.
+  static const List<PublishTypeModel> types = [
+    PublishTypeModel(
+      id: "physical",
+      title: "Produit physique",
+      subtitle: "Vêtements, électronique, maison...",
+      icon: Icons.inventory_2_rounded,
+      headerTitle: "Nouveau produit",
+      previewIcon: Icons.inventory_2_outlined,
+      hasPhotos: true,
+      categories: [
+        "Électronique",
+        "Mode",
+        "Maison",
+        "Alimentation",
+        "Services",
+        "Autre",
+      ],
+      titleLabel: "Titre",
+      titleHint: "Ex. Chargeur rapide 30W",
+      priceLabel: "Prix (FCFA)",
+      priceHint: "Ex. 8500",
+      descriptionLabel: "Description",
+      descriptionHint: "État, taille, garantie...",
+      missingHint: publishMissingPhysical,
+    ),
+    PublishTypeModel(
+      id: "digital",
+      title: "Produit numérique",
+      subtitle: "Livre, formation, fichier",
+      icon: Icons.cloud_download_rounded,
+      headerTitle: "Produit numérique",
+      previewIcon: Icons.cloud_download_outlined,
+      hasPhotos: false,
+      categories: [
+        "Livre numérique",
+        "Formation",
+        "Document",
+        "Fichier à télécharger",
+        "Autre",
+      ],
+      titleLabel: "Titre du contenu",
+      titleHint: "Ex. Guide de la vente en ligne (PDF)",
+      priceLabel: "Prix (FCFA)",
+      priceHint: "Ex. 8500",
+      descriptionLabel: "Description du contenu",
+      descriptionHint: "Contenu, format du fichier (PDF, vidéo...), nombre de pages ou durée...",
+      missingHint: publishMissingDigital,
+    ),
+    PublishTypeModel(
+      id: "service",
+      title: "Service",
+      subtitle: "Réparation, formation, prestation",
+      icon: Icons.handyman_rounded,
+      headerTitle: "Nouveau service",
+      previewIcon: Icons.handyman_outlined,
+      hasPhotos: false,
+      categories: [
+        "Réparation",
+        "Formation",
+        "Beauté et bien-être",
+        "Transport",
+        "Autre",
+      ],
+      titleLabel: "Titre de la prestation",
+      titleHint: "Ex. Réparation de téléphone à domicile",
+      priceLabel: "Tarif (FCFA)",
+      priceHint: "Ex. 8500",
+      descriptionLabel: "Description de la prestation",
+      descriptionHint:
+          "Ce qui est inclus, zone d'intervention, disponibilités...",
+      missingHint: publishMissingService,
+    ),
+  ];
+
+  /// Retrouve un type par son identifiant (produit physique par défaut).
+  static PublishTypeModel typeById(String? id) {
+    return types.firstWhere((type) => type.id == id, orElse: () => types.first);
+  }
 
   /// Catégories proposées (compatible DropDownWidget / ObjectModel)
   static final List<ObjectModel> categories = [
@@ -33,5 +119,5 @@ class MockPublishData {
   ];
 
   /// Nombre de photos maximales
-  static const int maxPhotos = 8;
+  static const int maxPhotos = 5;
 }

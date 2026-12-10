@@ -7,7 +7,7 @@ import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// ─── BottomNavBar de l'application ─────────────────────────────────────────
-/// 4 onglets (Accueil, Recherche, Panier, Compte) + bouton central « Publier ».
+/// 4 onglets (Accueil, Recherche, Activité, Compte) + bouton central « Publier ».
 /// Toutes les navigations passent par Goto (base/Functions/goTo.dart).
 class BottomNavBarWidget extends StatelessWidget {
   final int currentIndex;
@@ -17,7 +17,7 @@ class BottomNavBarWidget extends StatelessWidget {
   static const List<_NavItem> _items = [
     _NavItem(icon: Icons.home_rounded, label: navHome, route: Routes.home),
     _NavItem(icon: Icons.search_rounded, label: navSearch, route: Routes.search),
-    _NavItem(icon: Icons.shopping_bag_rounded, label: navCart, route: Routes.cart),
+    _NavItem(icon: Icons.receipt_long_rounded, label: navCart, route: Routes.cart),
     _NavItem(icon: Icons.person_rounded, label: navAccount, route: Routes.account),
   ];
 
@@ -144,16 +144,16 @@ class BottomNavBarWidget extends StatelessWidget {
   /// Bouton central « Publier » (surélevé, dégradé turquoise → bleu pétrole)
   Widget _buildPublishButton(BuildContext context) {
     return Expanded(
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Positioned(
-            left: 0,
-            right: 0,
-            top: 34,
-            child: InkWell(
-              onTap: () => GotoReturn(context, Routes.publish, null),
-              borderRadius: BorderRadius.circular(8),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => GotoReturn(context, Routes.publish, null),
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 34,
               child: Text(
                 navPublish,
                 textAlign: TextAlign.center,
@@ -165,38 +165,31 @@ class BottomNavBarWidget extends StatelessWidget {
                 ),
               ),
             ),
-          ),
-          Positioned(
-            left: 0,
-            right: 0,
-            top: -26,
-            child: Center(
-              child: Material(
-                color: Colors.transparent,
-                child: InkWell(
-                  onTap: () => GotoReturn(context, Routes.publish, null),
-                  customBorder: const CircleBorder(),
-                  child: Container(
-                    width: 56,
-                    height: 56,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: LinearGradient(
-                        colors: publishGradient,
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      boxShadow: [
-                        BoxShadow(color: Color(0x66147D98), blurRadius: 14, offset: Offset(0, 6)),
-                      ],
+            Positioned(
+              left: 0,
+              right: 0,
+              top: -26,
+              child: Center(
+                child: Container(
+                  width: 56,
+                  height: 56,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(
+                      colors: publishGradient,
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
                     ),
-                    child: const Icon(Icons.add_rounded, color: whiteColor, size: 32),
+                    boxShadow: [
+                      BoxShadow(color: Color(0x66147D98), blurRadius: 14, offset: Offset(0, 6)),
+                    ],
                   ),
+                  child: const Icon(Icons.add_rounded, color: whiteColor, size: 32),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -12,6 +12,9 @@ class Routes {
   /// Pages avec retour
   static const String productDetail = "/productDetail";
   static const String publish = "/publish";
+  static const String publishPreview = "/publishPreview";
+  static const String publishSuccess = "/publishSuccess";
+  static const String myAnnouncement = "/myAnnouncement";
 
   /// Liste des onglets : index du BottomNavBar -> route
   static const List<String> tabs = [home, search, cart, account];

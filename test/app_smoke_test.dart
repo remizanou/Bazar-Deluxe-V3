@@ -62,29 +62,66 @@ void main() {
     await tester.tap(find.text('Publier').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('Publier une annonce'), findsOneWidget);
-    expect(find.text('1. Infos'), findsOneWidget);
+    expect(find.text('Publier'), findsOneWidget);
+    expect(find.text('1 · Type'), findsOneWidget);
+    expect(find.text('Que souhaitez-vous publier ?'), findsOneWidget);
 
-    /// Étape 1 : titre obligatoire
-    await tester.tap(find.text('Suivant'));
+    /// Étape 1 : un tap sur le type numérique ouvre directement les détails
+    await tester.tap(find.text('Produit numérique'));
     await tester.pumpAndSettle();
-    expect(find.text('Ce champ est obligatoire'), findsOneWidget);
+    expect(find.text('2 · Détails'), findsOneWidget);
+    expect(find.text('Titre du contenu'), findsOneWidget);
+    expect(find.text('Suivant'), findsNothing);
 
-    /// Renseigne le titre puis enchaîne
-    await tester.enterText(find.byType(TextField).first, 'Test annonce');
-    await tester.tap(find.text('Suivant'));
+    /// Étape 2 : catégorie puis champs du produit numérique
+    await tester.tap(find.text('Formation'));
     await tester.pumpAndSettle();
-    expect(find.text('2. Prix'), findsOneWidget);
 
-    await tester.enterText(find.byType(TextField).first, '10000');
-    await tester.tap(find.text('Suivant'));
-    await tester.pumpAndSettle();
-    expect(find.text('3. Publication'), findsOneWidget);
+    Future<void> fillField(String key, String value) async {
+      final finder = find.byKey(ValueKey(key), skipOffstage: false);
+      await tester.ensureVisible(finder);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(ValueKey(key)), value);
+      await tester.pumpAndSettle();
+    }
 
-    /// Publie puis revient sur l'accueil
-    await tester.tap(find.text('Publier l\'annonce'));
+    await fillField('publishTitleField', 'Test annonce');
+    await fillField('publishPriceField', '8500');
+    await fillField('publishDescriptionField', 'Une description complète');
+
+    await tester.tap(find.text('Continuer vers l’aperçu'));
     await tester.pumpAndSettle();
-    expect(find.text('Votre annonce a bien été publiée !'), findsOneWidget);
+
+    /// Étape 3 : prévisualisation de l'annonce
+    expect(find.text('Prévisualisation'), findsOneWidget);
+    expect(find.text('Résumé'), findsOneWidget);
+    expect(find.text('Test annonce'), findsOneWidget);
+    expect(find.text('Formation'), findsOneWidget);
+
+    /// Confirmation de publication → écran de succès
+    await tester.tap(find.text('Publier l’annonce'));
+    await tester.pumpAndSettle();
+    expect(find.text('Publier votre annonce ?'), findsOneWidget);
+
+    await tester.tap(find.text('Confirmer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Annonce publiée !'), findsOneWidget);
+
+    /// « Voir mon annonce » ouvre la fiche provisoire puis revient
+    await tester.tap(find.text('Voir mon annonce'));
+    await tester.pumpAndSettle();
+    expect(find.text('Mon annonce'), findsOneWidget);
+    expect(find.text('Détails de votre annonce'), findsOneWidget);
+
+    await tester.tap(find.text('Retour'));
+    await tester.pumpAndSettle();
+    expect(find.text('Annonce publiée !'), findsOneWidget);
+
+    /// Retour à l'accueil
+    await tester.ensureVisible(find.text('Retour à l’accueil'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Retour à l’accueil'));
+    await tester.pumpAndSettle();
     expect(find.text('Vendez en 3 étapes'), findsOneWidget);
   });
 }
