@@ -1,4 +1,5 @@
 import 'package:bazar_deluxe_v3/base/Consts/colors.dart';
+import 'package:bazar_deluxe_v3/base/Consts/strings.dart';
 import 'package:bazar_deluxe_v3/blocs/favoriteBloc/favorite_store.dart';
 import 'package:bazar_deluxe_v3/models/productModel.dart';
 import 'package:bazar_deluxe_v3/widgets/Images/productImageWidget.dart';
@@ -80,6 +81,37 @@ class ProductCardWidget extends StatelessWidget {
                               fontWeight: FontWeight.w700,
                               color: whiteColor,
                             ),
+                          ),
+                        ),
+                      ),
+                    if (product.isService)
+                      Positioned(
+                        bottom: 6,
+                        left: 6,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: whiteColor,
+                            borderRadius: BorderRadius.circular(20),
+                            boxShadow: const [
+                              BoxShadow(color: shadowColor, blurRadius: 8, offset: Offset(0, 2)),
+                            ],
+                          ),
+                          child: const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.handyman_rounded, size: 11, color: primaryColor),
+                              SizedBox(width: 4),
+                              Text(
+                                badgeService,
+                                style: TextStyle(
+                                  fontFamily: "Manrope",
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                  color: primaryColor,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),

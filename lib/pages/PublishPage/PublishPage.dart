@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// ─── Page Publier (page avec retour) ───────────────────────────────────────
-/// Annonce en 3 étapes : Type → Détails → Aperçu (page séparée).
+/// Annonce en 3 étapes sur une seule page : Type → Détails → Aperçu.
 class PublishPage extends StatefulWidget {
   const PublishPage({super.key});
 
@@ -28,30 +28,37 @@ class _PublishPageState extends State<PublishPage>
 
   @override
   Widget build(BuildContext context) {
-    final bool isDetails = step >= 1 && selectedType != null;
-
-    return PageReturnWidget(
-      titleWidget: Text(
-        isDetails ? selectedType!.headerTitle : publishTitle,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: const TextStyle(
-          fontFamily: "Manrope",
-          fontSize: 20,
-          fontWeight: FontWeight.w800,
-          color: _titleColor,
-          letterSpacing: -0.3,
+    /// Retour système (Android) : même comportement que le bouton du header.
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        onBack();
+      },
+      child: PageReturnWidget(
+        titleWidget: Text(
+          headerTitle,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            fontFamily: "Manrope",
+            fontSize: 20,
+            fontWeight: FontWeight.w800,
+            color: _titleColor,
+            letterSpacing: -0.3,
+          ),
         ),
+        showBackLabel: false,
+        paddingHorizontal: 0,
+        backAction: onBack,
+        trailing: step == 1 ? const _DraftBadge() : null,
+        body: buildBody(context),
       ),
-      showBackLabel: false,
-      paddingHorizontal: 0,
-      trailing: isDetails ? const _DraftBadge() : null,
-      body: buildBody(context),
     );
   }
 }
 
-/// Badge « Brouillon auto » affiché pendant l'étape Détails (maquette).
+/// Badge « Brouillon auto » affiché pendant l'étape Détails.
 class _DraftBadge extends StatelessWidget {
   const _DraftBadge();
 

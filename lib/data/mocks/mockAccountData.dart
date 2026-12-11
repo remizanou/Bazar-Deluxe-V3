@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../base/Consts/routes.dart';
 import '../../models/userModel.dart';
 
 /// ─── Données fictives : page Compte ────────────────────────────────────────
@@ -33,7 +34,7 @@ class AccountMenuItem {
 /// Menus fictifs de la page Compte (route null = bientôt disponible).
 const List<AccountMenuItem> accountMenu = [
   AccountMenuItem(id: "ads", label: "Mes annonces", icon: Icons.storefront_rounded),
-  AccountMenuItem(id: "orders", label: "Commandes", icon: Icons.receipt_long_rounded),
+  AccountMenuItem(id: "orders", label: "Commandes", icon: Icons.receipt_long_rounded, route: Routes.orders),
   AccountMenuItem(id: "favorites", label: "Favoris", icon: Icons.favorite_rounded),
   AccountMenuItem(id: "addresses", label: "Adresses de livraison", icon: Icons.location_on_rounded),
   AccountMenuItem(id: "payment", label: "Moyens de paiement", icon: Icons.credit_card_rounded),

@@ -6,16 +6,27 @@ class Routes {
   /// Pages sans retour (onglets du BottomNavBar)
   static const String home = "/home";
   static const String search = "/search";
-  static const String cart = "/cart";
+  static const String orders = "/orders";
   static const String account = "/account";
+
+  /// Panier (accessible depuis l'onglet Activité)
+  static const String cart = "/cart";
 
   /// Pages avec retour
   static const String productDetail = "/productDetail";
   static const String publish = "/publish";
-  static const String publishPreview = "/publishPreview";
   static const String publishSuccess = "/publishSuccess";
   static const String myAnnouncement = "/myAnnouncement";
 
+  /// Parcours demande de service (fiche service → formulaire → suivi)
+  static const String serviceRequest = "/serviceRequest";
+  static const String serviceRequestSuccess = "/serviceRequestSuccess";
+
+  /// Parcours d'achat (fiche produit → livraison → paiement → suivi)
+  static const String checkoutDelivery = "/checkoutDelivery";
+  static const String checkoutPayment = "/checkoutPayment";
+  static const String orderDetail = "/orderDetail";
+
   /// Liste des onglets : index du BottomNavBar -> route
-  static const List<String> tabs = [home, search, cart, account];
+  static const List<String> tabs = [home, search, orders, account];
 }

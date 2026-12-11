@@ -1,0 +1,121 @@
+import '../../models/orderModel.dart';
+import 'mockProducts.dart';
+
+/// ─── Données fictives : commandes et demandes de service ───────────────────
+/// Contenu initial de l'onglet « Activité » (Mes commandes).
+/// Les nouvelles commandes créées par l'achat ou l'envoi d'une demande
+/// sont ajoutées en tête de liste (voir order_store).
+class MockOrders {
+  MockOrders._();
+
+  static List<OrderModel> initial() => [
+        // ─── Demandes de service (parcours « Demander ce service ») ─────────
+        OrderModel(
+          ref: "7904",
+          product: MockProducts.byId("13"),
+          city: "Lomé",
+          address: "Tokoin",
+          phone: "90 12 34 56",
+          dialCode: "+228",
+          deliveryMode: "Chez moi",
+          date: "2026-12-18",
+          slot: "Matin",
+          place: "Chez moi",
+          message: "Mon écran est cassé, j’ai besoin d’une réparation rapide.",
+          step: 1,
+          createdAt: DateTime(2026, 12, 10, 9, 20),
+        ),
+        OrderModel(
+          ref: "9571",
+          product: MockProducts.byId("13"),
+          city: "Lomé",
+          address: "Bè",
+          phone: "91 45 67 89",
+          dialCode: "+228",
+          deliveryMode: "Chez le prestataire",
+          date: "2026-12-19",
+          slot: "Après-midi",
+          place: "Chez le prestataire",
+          message: "Ventilateur qui ne démarre plus depuis trois jours.",
+          step: 1,
+          createdAt: DateTime(2026, 12, 9, 16, 5),
+        ),
+        OrderModel(
+          ref: "9358",
+          product: MockProducts.byId("13"),
+          city: "Lomé",
+          address: "Adidogomé",
+          phone: "92 33 44 55",
+          dialCode: "+228",
+          deliveryMode: "À distance",
+          date: "2026-12-20",
+          slot: "Soir",
+          place: "À distance",
+          message: "Diagnostic à distance pour un lave-linge qui fuit.",
+          step: 1,
+          createdAt: DateTime(2026, 12, 9, 11, 40),
+        ),
+        OrderModel(
+          ref: "9434",
+          product: MockProducts.byId("13"),
+          city: "Lomé",
+          address: "Tokoin",
+          phone: "90 77 88 99",
+          dialCode: "+228",
+          deliveryMode: "Chez moi",
+          date: "2026-12-05",
+          slot: "Matin",
+          place: "Chez moi",
+          message: "Remplacement de la batterie d’un téléphone.",
+          step: 4,
+          createdAt: DateTime(2026, 12, 5, 8, 15),
+        ),
+        OrderModel(
+          ref: "4876",
+          product: MockProducts.byId("13"),
+          city: "Lomé",
+          address: "Nyékonakpoè",
+          phone: "93 21 09 87",
+          dialCode: "+228",
+          deliveryMode: "Chez moi",
+          date: "2026-12-12",
+          slot: "Après-midi",
+          place: "Chez moi",
+          message: "Réparation d’un four à micro-ondes.",
+          step: 3,
+          createdAt: DateTime(2026, 12, 4, 14, 30),
+        ),
+
+        // ─── Achats produits (parcours « Acheter ») ────────────────────────
+        OrderModel(
+          ref: "5334",
+          product: MockProducts.byId("2"),
+          quantity: 2,
+          deliveryFee: 1000,
+          paymentLabel: "T-Money",
+          city: "Lomé",
+          address: "Tokoin, près du marché",
+          phone: "68 79 80 90 98",
+          dialCode: "+228",
+          deliveryMode: "À domicile",
+          confirmationCode: "3318",
+          step: 2,
+          createdAt: DateTime(2026, 12, 8, 10, 10),
+        ),
+        OrderModel(
+          ref: "4127",
+          product: MockProducts.byId("5"),
+          quantity: 1,
+          deliveryFee: 500,
+          paymentLabel: "Paiement à la livraison",
+          city: "Lomé",
+          address: "Agoè, près du stade",
+          phone: "91 22 33 44",
+          dialCode: "+228",
+          deliveryMode: "Point relais",
+          confirmationCode: "7204",
+          step: 1,
+          createdAt: DateTime(2026, 12, 3, 17, 45),
+        ),
+      ];
+}

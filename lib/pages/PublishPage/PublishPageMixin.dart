@@ -1,7 +1,9 @@
+import 'dart:io';
+
 import 'package:bazar_deluxe_v3/base/Consts/colors.dart';
 import 'package:bazar_deluxe_v3/base/Consts/routes.dart';
 import 'package:bazar_deluxe_v3/base/Consts/strings.dart';
-import 'package:bazar_deluxe_v3/base/Functions/goTo.dart';
+import 'package:bazar_deluxe_v3/base/Functions/FormatAmount.dart';
 import 'package:bazar_deluxe_v3/data/mocks/mockPublishData.dart';
 import 'package:bazar_deluxe_v3/models/publishTypeModel.dart';
 import 'package:bazar_deluxe_v3/widgets/Buttons/buttonWidget.dart';
@@ -23,14 +25,15 @@ const Color _publishBorder = Color(0xFFE1E6EA);
 const Color _publishIconTile = Color(0xFFEAF5F6);
 const Color _publishBackground = Color(0xFFF5F7F9);
 const Color _publishDisabled = Color(0xFFE4E9ED);
+const Color _publishGradientStart = Color(0xFFD2EEE0);
+const Color _publishGradientEnd = Color(0xFF99D6BC);
 
 /// ─── Mixin de la page Publier ──────────────────────────────────────────────
-/// Annonce en 3 étapes : 1. Type → 2. Détails → 3. Aperçu.
+/// Annonce en 3 étapes sur UNE SEULE page : 1. Type → 2. Détails → 3. Aperçu.
 mixin PublishPageMixin<T extends StatefulWidget> on State<T> {
   // ─── Variables ────────────────────────────────────────────────────────────
 
-  /// Étape interne : 0 = Type, 1 = Détails
-  /// (l'aperçu est une page séparée, troisième étape du parcours)
+  /// Étape courante : 0 = Type, 1 = Détails, 2 = Aperçu
   int step = 0;
 
   final TextEditingController titleController = TextEditingController();
@@ -62,10 +65,29 @@ mixin PublishPageMixin<T extends StatefulWidget> on State<T> {
         descriptionController.text.trim().length >= 10;
   }
 
+  /// Titre de l'AppBar selon l'étape courante.
+  String get headerTitle {
+    if (step == 2) return publishPreviewTitle;
+    if (step >= 1 && selectedType != null) return selectedType!.headerTitle;
+    return publishTitle;
+  }
+
+  /// Retour : Aperçu → Détails → Type → sortie de la page Publier.
+  void onBack() {
+    if (step > 0) {
+      setState(() => step -= 1);
+      return;
+    }
+    Navigator.pop(context);
+  }
+
   void onNext() {
     if (!isDetailsValid) return;
-    openPreview();
+    setState(() => step = 2);
   }
+
+  /// Retour depuis l'aperçu vers le formulaire « Détails ».
+  void onEditPreview() => setState(() => step = 1);
 
   void onChangeType() => setState(() => step = 0);
 
@@ -110,17 +132,87 @@ mixin PublishPageMixin<T extends StatefulWidget> on State<T> {
     });
   }
 
-  /// Ouvre la page d'aperçu (troisième étape du parcours).
-  void openPreview() {
-    final PublishTypeModel type = selectedType!;
-    GotoReturn(context, Routes.publishPreview, {
-      "typeId": type.id,
-      "title": titleController.text.trim(),
-      "category": selectedCategory ?? "",
-      "price": priceController.text.trim(),
-      "description": descriptionController.text.trim(),
-      "photos": photos.map((photo) => photo.path).toList(),
-    });
+  // ─── Données affichées dans l'aperçu ──────────────────────────────────────
+
+  String get adTitle => titleController.text.trim();
+
+  String get adCategory => selectedCategory ?? "";
+
+  String get adDescription => descriptionController.text.trim();
+
+  String get formattedPrice {
+    final String raw = priceController.text.trim();
+    final int? value = int.tryParse(raw.replaceAll(RegExp(r"[\s ]"), ""));
+    return value == null ? raw : FormatFCFA(value);
+  }
+
+  // ─── Confirmation de publication ──────────────────────────────────────────
+
+  /// Confirmation de publication → écran « Annonce publiée ».
+  void showPublishDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(25),
+          ),
+          title: const Text(
+            publishConfirmTitle,
+            style: TextStyle(
+              fontFamily: "Manrope",
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          content: const Text(
+            publishConfirmMessage,
+            style: TextStyle(fontFamily: "Manrope"),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text(
+                cancel,
+                style: TextStyle(
+                  fontFamily: "Manrope",
+                  fontWeight: FontWeight.w600,
+                  color: _publishSecondaryText,
+                ),
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pop(dialogContext);
+                onPublishConfirmed(context);
+              },
+              style: ElevatedButton.styleFrom(
+                elevation: 0,
+                backgroundColor: _publishPrimaryDark,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              child: const Text(
+                confirm,
+                style: TextStyle(
+                  fontFamily: "Manrope",
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  /// Quitte le parcours Publier et ouvre l'écran de confirmation.
+  void onPublishConfirmed(BuildContext context) {
+    Navigator.of(context).pushNamedAndRemoveUntil(
+      Routes.publishSuccess,
+      (Route<dynamic> route) => route.isFirst,
+    );
   }
 
   void _showSnackBar(String message) {
@@ -146,7 +238,8 @@ mixin PublishPageMixin<T extends StatefulWidget> on State<T> {
               ),
             ),
           ),
-          if (step > 0) buildActions(context),
+          if (step == 1) buildActions(context),
+          if (step == 2) buildPreviewFooter(context),
         ],
       ),
     );
@@ -211,7 +304,11 @@ mixin PublishPageMixin<T extends StatefulWidget> on State<T> {
   Widget buildStepContent(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 27),
-      child: step == 0 ? buildStepType(context) : buildStepDetails(context),
+      child: switch (step) {
+        0 => buildStepType(context),
+        1 => buildStepDetails(context),
+        _ => buildStepPreview(context),
+      },
     );
   }
 
@@ -399,6 +496,281 @@ mixin PublishPageMixin<T extends StatefulWidget> on State<T> {
           fontWeight: FontWeight.w600,
           color: _publishSecondaryText,
         ),
+      ),
+    );
+  }
+
+  // ─── Étape 3 : Aperçu ─────────────────────────────────────────────────────
+
+  /// Étape 3 : l'annonce telle que l'acheteur la verra.
+  Widget buildStepPreview(BuildContext context) {
+    return SingleChildScrollView(
+      physics: const BouncingScrollPhysics(),
+      padding: const EdgeInsets.only(top: 16, bottom: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            publishPreviewInfo,
+            style: TextStyle(
+              fontFamily: "Manrope",
+              fontSize: 14,
+              height: 1.45,
+              color: _publishSecondaryText,
+            ),
+          ),
+          const SizedBox(height: 20),
+          buildAnnouncementCard(),
+          const SizedBox(height: 18),
+          buildSummaryCard(),
+        ],
+      ),
+    );
+  }
+
+  /// Carte de l'annonce telle que les acheteurs la verront.
+  Widget buildAnnouncementCard() {
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: _publishBorder, width: 1.4),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          buildHero(),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  adTitle,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontFamily: "Manrope",
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: _publishText,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  adCategory,
+                  style: const TextStyle(
+                    fontFamily: "Manrope",
+                    fontSize: 13,
+                    color: _publishSecondaryText,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  "$formattedPrice FCFA",
+                  style: const TextStyle(
+                    fontFamily: "Manrope",
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                    color: _publishPrimaryDark,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Photo principale (produit physique) ou visuel illustratif par type.
+  Widget buildHero() {
+    final PublishTypeModel type = selectedType!;
+    if (type.hasPhotos && photos.isNotEmpty) {
+      return Image.file(
+        File(photos.first.path),
+        width: double.infinity,
+        height: 200,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => buildPlaceholder(),
+      );
+    }
+    return buildPlaceholder();
+  }
+
+  Widget buildPlaceholder() {
+    return Container(
+      width: double.infinity,
+      height: 200,
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [_publishGradientStart, _publishGradientEnd],
+        ),
+      ),
+      child: Center(
+        child: Icon(
+          selectedType!.previewIcon,
+          size: 64,
+          color: _publishPrimaryDark,
+        ),
+      ),
+    );
+  }
+
+  /// Carte « Résumé » : photos, type d'annonce et description.
+  Widget buildSummaryCard() {
+    final PublishTypeModel type = selectedType!;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: _publishBorder, width: 1.4),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            publishSummaryTitle,
+            style: TextStyle(
+              fontFamily: "Manrope",
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+              color: _publishText,
+            ),
+          ),
+          const SizedBox(height: 16),
+          if (type.hasPhotos) ...[
+            _summaryRow(publishPhotosLabel, "${photos.length}"),
+            const SizedBox(height: 10),
+            if (photos.isNotEmpty)
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: photos.map(_summaryPhoto).toList(),
+              ),
+            const SizedBox(height: 16),
+          ],
+          _summaryRow(publishSummaryType, type.title),
+          const SizedBox(height: 16),
+          const Text(
+            publishSummaryDescription,
+            style: TextStyle(
+              fontFamily: "Manrope",
+              fontSize: 14,
+              color: _publishSecondaryText,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            adDescription,
+            style: const TextStyle(
+              fontFamily: "Manrope",
+              fontSize: 14,
+              height: 1.4,
+              color: _publishSecondaryText,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _summaryRow(String label, String value) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            fontFamily: "Manrope",
+            fontSize: 14,
+            color: _publishSecondaryText,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Flexible(
+          child: Text(
+            value,
+            textAlign: TextAlign.right,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontFamily: "Manrope",
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: _publishText,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _summaryPhoto(XFile photo) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: Image.file(
+        File(photo.path),
+        width: 46,
+        height: 46,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => Container(
+          width: 46,
+          height: 46,
+          color: _publishIconTile,
+          child: const Icon(
+            Icons.image_not_supported_rounded,
+            size: 20,
+            color: _publishPrimary,
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Pied de page « Modifier » + « Publier l'annonce » de l'étape Aperçu.
+  Widget buildPreviewFooter(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(15, 10, 15, 11),
+      decoration: BoxDecoration(
+        color: whiteColor,
+        border: Border(top: BorderSide(color: _publishBorder, width: 0.7)),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            flex: 8,
+            child: ButtonWidget(
+              name: publishEdit,
+              height: 48,
+              radiusValue: 14,
+              fontSize: 15,
+              backgroundColor: _publishIconTile,
+              foregroundColor: _publishPrimaryDark,
+              onPressed: onEditPreview,
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            flex: 12,
+            child: ButtonWidget(
+              name: publishSubmit,
+              height: 48,
+              radiusValue: 14,
+              fontSize: 15,
+              backgroundColor: _publishPrimaryDark,
+              foregroundColor: Colors.white,
+              onPressed: () => showPublishDialog(context),
+            ),
+          ),
+        ],
       ),
     );
   }

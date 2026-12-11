@@ -34,16 +34,89 @@ const String categoryHome = "Maison";
 const String categoryBeauty = "Beauté";
 const String categorySport = "Sport";
 
-/// Fiche produit
+/// Fiche produit / fiche service
 const String detailBackLabel = "Retour";
 const String detailTitle = "Détail";
 const String detailDescription = "Description";
 const String detailSeller = "Vendeur";
 const String detailDelivery = "Livraison estimée";
 const String detailStockAlert = "Plus que %s en stock";
+const String detailStockIn = "En stock (%s)";
 const String detailAddToCart = "Ajouter au panier";
 const String detailBuyNow = "Acheter";
 const String detailAdded = "Ajouté au panier";
+const String detailQuantity = "Quantité";
+const String detailRequestService = "Demander ce service";
+const String detailVerifiedSeller = "vendeur vérifié";
+const String detailVerifiedProvider = "prestataire vérifié";
+
+/// Carte livraison (produit) / prestation (service) — %s = ville
+const String detailDeliveryTitle = "Livraison à %s";
+const String detailDeliveryValue = "%s · dès %s FCFA";
+const String detailServiceTitle = "Prestation à %s";
+const String detailServiceNotice =
+    "Le prestataire confirme sa disponibilité après votre demande";
+
+/// Badge « Service » sur les cartes du catalogue
+const String badgeService = "Service";
+
+/// Demande de service (formulaire)
+const String requestTitle = "Demander ce service";
+const String requestCountryLabel = "Pays";
+const String requestCountryTogo = "Togo +228";
+const String requestCountryBenin = "Bénin +229";
+const String requestDateLabel = "Date souhaitée";
+const String requestDateHint = "jj / mm / aaaa";
+const String requestSlotLabel = "Créneau";
+const String requestSlotMorning = "Matin";
+const String requestSlotAfternoon = "Après-midi";
+const String requestSlotEvening = "Soir";
+const String requestPlaceLabel = "Lieu de la prestation";
+const String requestPlaceHome = "Chez moi";
+const String requestPlaceProvider = "Chez le prestataire";
+const String requestPlaceRemote = "À distance";
+const String requestDistrictHint = "Quartier ou repère (optionnel)";
+const String requestPhoneLabel = "Téléphone de contact";
+const String requestPhoneHintTogo = "+228 90 00 00 00";
+const String requestPhoneHintBenin = "+229 97 00 00 00";
+const String requestMessageLabel = "Votre demande";
+const String requestMessageHint =
+    "Décrivez votre besoin : problème, modèle, nombre de personnes...";
+const String requestFeeNote =
+    "Tarif indicatif %s FCFA · paiement après confirmation du prestataire "
+    "(règle de démonstration, à valider avec le client)";
+const String requestMissing =
+    "À compléter : la date, le créneau, le lieu, votre téléphone et votre demande.";
+const String requestSubmit = "Envoyer la demande";
+const String requestSending = "Envoi de la demande...";
+const String requestSendingHint = "Le prestataire est notifié";
+
+/// Confirmation et suivi de la demande de service
+const String requestSuccessHeader = "Demande de service";
+const String requestSuccessTitle = "Demande envoyée !";
+const String requestSuccessSubtitle =
+    "Le prestataire doit confirmer sa disponibilité. "
+    "Vous serez notifié de sa réponse.";
+const String requestRefPrefix = "N° RS-%s";
+const String requestStatusWaiting = "En attente du prestataire";
+const String requestStatusConfirmed = "Confirmée par le prestataire";
+const String requestStatusScheduled = "Prestation planifiée";
+const String requestStatusDone = "Prestation réalisée";
+const String requestRowService = "Service";
+const String requestRowDate = "Date souhaitée";
+const String requestRowPlace = "Lieu";
+const String requestRowContact = "Contact";
+const String requestRowMessage = "Votre demande";
+const String requestPayNote =
+    "Tarif indicatif %s FCFA · à régler seulement après confirmation "
+    "du prestataire. Aucun paiement n’a été effectué.";
+const String requestDemoRule = "Règle de démonstration, à valider avec le client.";
+const String requestTrackingTitle = "Suivi de la demande";
+const String trackingSent = "Demande envoyée";
+const String trackingConfirmed = "Confirmée par le prestataire";
+const String trackingScheduled = "Prestation planifiée";
+const String trackingDone = "Prestation réalisée";
+const String requestSimulateNext = "Simuler l’étape suivante";
 
 /// Panier
 const String cartTitle = "Mon panier";
@@ -118,6 +191,84 @@ const String publishViewAd = "Voir mon annonce";
 const String publishBackHome = "Retour à l’accueil";
 const String myAnnouncementTitle = "Mon annonce";
 const String myAnnouncementPlaceholder = "Détails de votre annonce";
+
+/// Commandes (onglet « Activité »)
+const String ordersTitle = "Mes commandes";
+const String ordersEmptyTitle = "Aucune commande pour le moment";
+const String ordersEmptySubtitle =
+    "Vos achats et demandes de service apparaîtront ici.";
+const String ordersEmptyAction = "Voir les annonces";
+const String ordersCartAction = "Panier";
+const String ordersServiceRef = "Service · N° %s";
+const String ordersProductRef = "Commande · N° %s";
+
+/// Parcours d'achat — étape 1 : livraison
+const String deliveryTitle = "Livraison";
+const String deliveryCountryLabel = "Pays";
+const String deliveryCityLabel = "Ville";
+const String deliveryCityHint = "Choisir une ville";
+const String deliveryAddressLabel = "Adresse de livraison";
+const String deliveryAddressHint = "Ex. Tokoin, près du marché";
+const String deliveryGeoAction = "Utiliser ma position";
+const String deliveryGeoFound = "Position détectée : Lomé, Tokoin";
+const String deliveryPhoneLabel = "Téléphone du destinataire";
+const String deliveryPhoneHint = "68 79 80 90 98";
+const String deliveryModeLabel = "Mode de livraison";
+const String deliveryHome = "À domicile";
+const String deliveryHomeDelay = "24 à 48 h";
+const String deliveryRelay = "Point relais";
+const String deliveryRelayHint = "Retrait à Lomé centre";
+const String deliveryNoteHint = "Note pour le livreur (optionnel)";
+const String deliveryTotalLabel = "Total (livraison incluse)";
+const String deliveryContinue = "Continuer vers le paiement";
+const String deliveryMissing =
+    "À compléter : l’adresse de livraison et le téléphone du destinataire.";
+
+/// Parcours d'achat — étape 2 : paiement
+const String paymentTitle = "Paiement";
+const String paymentOptionCod = "Paiement à la livraison";
+const String paymentOptionCodSub = "Payez en espèces au livreur";
+const String paymentOptionMobile = "Mobile Money";
+const String paymentOptionMobileSub = "Payez depuis votre téléphone";
+const String paymentOptionWallet = "Portefeuille Bazar Deluxe";
+const String paymentOptionWalletSub = "Solde : 0 FCFA";
+const String paymentWalletDisabled = "Solde insuffisant pour cet achat";
+const String paymentOperatorTMoney = "T-Money";
+const String paymentOperatorFlooz = "Flooz (Moov Money Flooz)";
+const String paymentNumberLabelTMoney = "Numéro T-Money";
+const String paymentNumberLabelFlooz = "Numéro Flooz";
+const String paymentNumberHint = "+228 90 00 00 00";
+const String paymentSubtotal = "Sous-total";
+const String paymentShipping = "Livraison";
+const String paymentTotal = "Total";
+const String paymentPrototypeNote =
+    "Prototype : aucun paiement réel n’est effectué.";
+const String paymentPay = "Payer %s FCFA";
+const String paymentMissing = "À compléter : le numéro Mobile Money.";
+const String paymentSending = "Traitement du paiement...";
+const String paymentSendingHint = "Vérification avec l’opérateur…";
+
+/// Parcours d'achat — étape 3 : confirmation et suivi de commande
+const String orderTrackingTitle = "Suivi de commande";
+const String orderConfirmedTitle = "Commande confirmée !";
+const String orderConfirmedSubtitle = "Merci, le vendeur est prévenu.";
+const String orderRefProduct = "N° BD-%s";
+const String orderRefService = "N° RS-%s";
+const String orderRowArticle = "Article";
+const String orderRowDelivery = "Livraison";
+const String orderRowPayment = "Paiement";
+const String orderRowAddress = "Adresse";
+const String orderTotalLabel = "Total";
+const String orderCodeTitle = "Code de confirmation";
+const String orderCodeHint = "À donner à la livreur lors de la remise du colis.";
+const String orderTrackingStepsTitle = "Suivi";
+const String orderStepReceived = "Commande reçue";
+const String orderStepPaid = "Paiement confirmé";
+const String orderStepToAssign = "Livraison à attribuer";
+const String orderStepCourier = "Livreur affecté";
+const String orderStepPicked = "Colis récupéré";
+const String orderStepShipping = "En cours de livraison";
+const String orderStepDelivered = "Livré";
 
 /// Divers
 const String leaveTitle = "Quitter ?";

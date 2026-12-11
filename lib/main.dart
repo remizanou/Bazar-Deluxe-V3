@@ -23,6 +23,10 @@ class MainApp extends StatelessWidget {
       darkTheme: TAppTheme.darkTheme,
       themeMode: ThemeMode.system,
 
+      /// Localisation française (sélecteur de date, libellés Material...)
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      supportedLocales: const [Locale("fr"), Locale("en")],
+      locale: const Locale("fr"),
       initialRoute: Routes.home,
       onGenerateRoute: AppRouter.onGenerateRoute,
     );

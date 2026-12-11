@@ -10,10 +10,15 @@ import 'package:bazar_deluxe_v3/widgets/Buttons/ContainerIconButtonWidget.dart';
 import 'package:bazar_deluxe_v3/widgets/Buttons/buttonWidget.dart';
 import 'package:bazar_deluxe_v3/widgets/Images/productImageWidget.dart';
 import 'package:bazar_deluxe_v3/widgets/Price/priceTextWidget.dart';
+import 'package:bazar_deluxe_v3/widgets/Quantity/quantitySelectorWidget.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// ─── Mixin de la page Fiche produit ────────────────────────────────────────
+/// ─── Mixin de la page Fiche détail ─────────────────────────────────────────
+/// Deux types d'articles (voir ArticleType) :
+///  • Produit — photo, stock, quantité, boutons « Ajouter au panier » / « Acheter » ;
+///  • Service — avis de prestation, bouton « Demander ce service » qui ouvre
+///    le formulaire ServiceRequestPage.
 mixin ProductDetailPageMixin<T extends StatefulWidget> on State<T> {
   // ─── Variables ────────────────────────────────────────────────────────────
 
@@ -26,30 +31,53 @@ mixin ProductDetailPageMixin<T extends StatefulWidget> on State<T> {
     return MockProducts.list.first;
   }
 
+  /// Quantité choisie (produits uniquement)
+  int quantity = 1;
+
+  /// Quantité maximale : le stock restant (1 par défaut pour un service)
+  int get maxQuantity => product.stock > 0 ? product.stock : 1;
+
   // ─── Functions ────────────────────────────────────────────────────────────
 
   bool get isFavorite => favoriteStore.contains(product);
 
   void toggleFavorite() => favoriteStore.toggle(product);
 
+  void incrementQuantity() {
+    if (quantity >= maxQuantity) return;
+    setState(() => quantity += 1);
+  }
+
+  void decrementQuantity() {
+    if (quantity <= 1) return;
+    setState(() => quantity -= 1);
+  }
+
   /// Ajoute au panier et confirme (retours visuels clairs)
   void onAddToCart() {
-    cartStore.add(product);
+    cartStore.add(product, quantity: quantity);
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(const SnackBar(content: Text(detailAdded)));
   }
 
-  /// Acheter : ajoute au panier puis ouvre l'onglet Panier (Goto)
+  /// Acheter : ouvre le parcours d'achat (livraison → paiement → suivi)
   void onBuyNow() {
-    cartStore.add(product);
-    Goto(context, Routes.cart);
+    GotoReturn(context, Routes.checkoutDelivery, {
+      "productId": product.id,
+      "quantity": quantity,
+    });
   }
 
   void onContactSeller() {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(const SnackBar(content: Text(comingSoon)));
+  }
+
+  /// Service : ouvre le formulaire « Demander ce service »
+  void onRequestService() {
+    GotoReturn(context, Routes.serviceRequest, {"productId": product.id});
   }
 
   // ─── Widgets ──────────────────────────────────────────────────────────────
@@ -70,7 +98,11 @@ mixin ProductDetailPageMixin<T extends StatefulWidget> on State<T> {
               const SizedBox(height: 16),
               buildDescriptionCard(context),
               const SizedBox(height: 12),
-              buildDeliveryCard(context),
+              buildInfoCard(context),
+              if (!product.isService) ...[
+                const SizedBox(height: 12),
+                buildQuantityCard(context),
+              ],
             ],
           ),
         ),
@@ -95,7 +127,7 @@ mixin ProductDetailPageMixin<T extends StatefulWidget> on State<T> {
     );
   }
 
-  /// Photo du produit (grand format)
+  /// Photo du produit (grand format) + badge « Nouveau »
   Widget buildImage(BuildContext context) {
     return Stack(
       children: [
@@ -128,85 +160,115 @@ mixin ProductDetailPageMixin<T extends StatefulWidget> on State<T> {
               ),
             ),
           ),
-        Positioned(
-          bottom: 12,
-          right: 12,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: whiteColor,
-              borderRadius: BorderRadius.circular(20),
-              boxShadow: const [BoxShadow(color: shadowColor, blurRadius: 8, offset: Offset(0, 2))],
-            ),
-            child: Text(
-              product.category,
-              style: const TextStyle(
-                fontFamily: "Manrope",
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: primaryColor,
+        if (product.isService)
+          Positioned(
+            bottom: 12,
+            left: 12,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(
+                color: whiteColor,
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: const [BoxShadow(color: shadowColor, blurRadius: 8, offset: Offset(0, 2))],
+              ),
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.handyman_rounded, size: 13, color: primaryColor),
+                  SizedBox(width: 5),
+                  Text(
+                    badgeService,
+                    style: TextStyle(
+                      fontFamily: "Manrope",
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: primaryColor,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
-        ),
       ],
     );
   }
 
-  /// Titre + prix + stock
+  /// Titre + badge catégorie + prix + état / stock
   Widget buildTitleAndPrice(BuildContext context) {
-    final bool lowStock = product.stock <= 4;
+    final bool lowStock = !product.isService && product.stock <= 4;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          product.name,
-          style: const TextStyle(
-            fontFamily: "Manrope",
-            fontSize: 21,
-            height: 1.25,
-            fontWeight: FontWeight.w800,
-            color: textColor,
-            letterSpacing: -0.4,
-          ),
+        /// Titre (à gauche) + badge catégorie (à droite)
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Text(
+                product.name,
+                style: const TextStyle(
+                  fontFamily: "Manrope",
+                  fontSize: 21,
+                  height: 1.25,
+                  fontWeight: FontWeight.w800,
+                  color: textColor,
+                  letterSpacing: -0.4,
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            _CategoryChip(label: product.category),
+          ],
         ),
         const SizedBox(height: 8),
         Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             PriceTextWidget(price: product.price, fontSize: 24),
-            const SizedBox(width: 10),
-            Padding(
-              padding: const EdgeInsets.only(bottom: 3),
-              child: Text(
-                product.condition,
-                style: const TextStyle(
-                  fontFamily: "Manrope",
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: hintColor,
+            if (!product.isService) ...[
+              const SizedBox(width: 10),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 3),
+                child: Text(
+                  product.condition,
+                  style: const TextStyle(
+                    fontFamily: "Manrope",
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: hintColor,
+                  ),
                 ),
               ),
-            ),
+            ],
           ],
         ),
-        const SizedBox(height: 6),
-        Text(
-          lowStock ? "Plus que ${product.stock} en stock" : "En stock (${product.stock})",
-          style: TextStyle(
-            fontFamily: "Manrope",
-            fontSize: 13,
-            fontWeight: FontWeight.w700,
-            color: lowStock ? errorColor : successColor,
+
+        /// Stock (produits uniquement — un service n'a pas de stock)
+        if (!product.isService) ...[
+          const SizedBox(height: 6),
+          Text(
+            lowStock
+                ? detailStockAlert.replaceAll("%s", "${product.stock}")
+                : detailStockIn.replaceAll("%s", "${product.stock}"),
+            style: TextStyle(
+              fontFamily: "Manrope",
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: lowStock ? errorColor : successColor,
+            ),
           ),
-        ),
+        ],
       ],
     );
   }
 
-  /// Carte vendeur
+  /// Carte vendeur / prestataire (avec badge « vérifié »)
   Widget buildSellerCard(BuildContext context) {
+    final String verifiedLabel = product.isService
+        ? detailVerifiedProvider
+        : detailVerifiedSeller;
+
     return Material(
       color: whiteColor,
       borderRadius: BorderRadius.circular(16),
@@ -229,7 +291,11 @@ mixin ProductDetailPageMixin<T extends StatefulWidget> on State<T> {
                   color: primaryLightColor,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.storefront_rounded, size: 20, color: primaryColor),
+                child: Icon(
+                  product.isService ? Icons.handyman_rounded : Icons.storefront_rounded,
+                  size: 20,
+                  color: primaryColor,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -251,7 +317,7 @@ mixin ProductDetailPageMixin<T extends StatefulWidget> on State<T> {
                         const Icon(Icons.star_rounded, size: 14, color: warningColor),
                         const SizedBox(width: 3),
                         Text(
-                          "${product.sellerRating} · vendeur",
+                          "${product.sellerRating} · ${product.verified ? verifiedLabel : product.role}",
                           style: const TextStyle(
                             fontFamily: "Manrope",
                             fontSize: 12,
@@ -310,34 +376,34 @@ mixin ProductDetailPageMixin<T extends StatefulWidget> on State<T> {
     );
   }
 
-  /// Livraison estimée + localisation
-  Widget buildDeliveryCard(BuildContext context) {
+  /// Livraison estimée (produit) ou avis de prestation (service)
+  Widget buildInfoCard(BuildContext context) {
+    final bool service = product.isService;
+    final String title = (service ? detailServiceTitle : detailDeliveryTitle)
+        .replaceAll("%s", product.city);
+
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: primaryLightColor,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.local_shipping_rounded, size: 22, color: primaryColor),
+          Icon(
+            Icons.location_on_rounded,
+            size: 22,
+            color: primaryColor,
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  detailDelivery,
-                  style: TextStyle(
-                    fontFamily: "Manrope",
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w600,
-                    color: subTextColor,
-                  ),
-                ),
-                const SizedBox(height: 2),
                 Text(
-                  product.deliveryDelay,
+                  title,
                   style: const TextStyle(
                     fontFamily: "Manrope",
                     fontSize: 14,
@@ -345,40 +411,96 @@ mixin ProductDetailPageMixin<T extends StatefulWidget> on State<T> {
                     color: textColor,
                   ),
                 ),
+                const SizedBox(height: 3),
+                if (service)
+                  const Text(
+                    detailServiceNotice,
+                    style: TextStyle(
+                      fontFamily: "Manrope",
+                      fontSize: 13,
+                      height: 1.45,
+                      fontWeight: FontWeight.w500,
+                      color: subTextColor,
+                    ),
+                  )
+                else
+                  Text(
+                    detailDeliveryValue
+                        .replaceFirst("%s", product.deliveryDelay)
+                        .replaceFirst(
+                          "%s",
+                          product.deliveryFee == null
+                              ? "500"
+                              : "${product.deliveryFee}",
+                        ),
+                    style: const TextStyle(
+                      fontFamily: "Manrope",
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: subTextColor,
+                    ),
+                  ),
               ],
             ),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              const Text(
-                "Expédié depuis",
-                style: TextStyle(
-                  fontFamily: "Manrope",
-                  fontSize: 11,
-                  fontWeight: FontWeight.w500,
-                  color: subTextColor,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                product.location,
-                style: const TextStyle(
-                  fontFamily: "Manrope",
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w700,
-                  color: primaryColor,
-                ),
-              ),
-            ],
           ),
         ],
       ),
     );
   }
 
-  /// Actions : Ajouter au panier / Acheter
+  /// Sélecteur de quantité (produits uniquement)
+  Widget buildQuantityCard(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: whiteColor,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: borderColor, width: 1),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          const Text(
+            detailQuantity,
+            style: TextStyle(
+              fontFamily: "Manrope",
+              fontSize: 15,
+              fontWeight: FontWeight.w800,
+              color: textColor,
+            ),
+          ),
+          QuantitySelectorWidget(
+            quantity: quantity,
+            onIncrement: incrementQuantity,
+            onDecrement: decrementQuantity,
+            canDecrement: quantity > 1,
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Actions : Ajouter au panier / Acheter — ou Demander ce service
   Widget buildBottomActions(BuildContext context) {
+    /// Service : bouton unique pleine largeur
+    if (product.isService) {
+      return Container(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+        decoration: const BoxDecoration(
+          color: whiteColor,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          boxShadow: [BoxShadow(color: shadowColor, blurRadius: 20, offset: Offset(0, -6))],
+        ),
+        child: ButtonWidget(
+          name: detailRequestService,
+          icon: Icons.handyman_rounded,
+          onPressed: onRequestService,
+        ),
+      );
+    }
+
+    /// Produit : panier + achat
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
       decoration: const BoxDecoration(
@@ -410,4 +532,32 @@ mixin ProductDetailPageMixin<T extends StatefulWidget> on State<T> {
   }
 
   // ─── Helpers ──────────────────────────────────────────────────────────────
+}
+
+/// Badge arrondi de catégorie affiché à droite du titre (« Électronique »...)
+class _CategoryChip extends StatelessWidget {
+  final String label;
+
+  const _CategoryChip({required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(top: 2),
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+      decoration: BoxDecoration(
+        color: primaryLightColor,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        label,
+        style: const TextStyle(
+          fontFamily: "Manrope",
+          fontSize: 11.5,
+          fontWeight: FontWeight.w700,
+          color: primaryColor,
+        ),
+      ),
+    );
+  }
 }

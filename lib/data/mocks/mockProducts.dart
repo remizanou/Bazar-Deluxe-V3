@@ -1,14 +1,18 @@
+import '../../base/Consts/enums.dart';
 import '../../models/productModel.dart';
 
-/// ─── Données fictives : catalogue produits ─────────────────────────────────
-/// Utilisé par l'accueil, la recherche et la fiche produit.
+/// ─── Données fictives : catalogue (produits + services) ────────────────────
+/// Utilisé par l'accueil, la recherche et les fiches détail.
 ///
 /// `image` = nom du fichier dans assets/images/ (ex : "sac_cuir.png").
 /// Laissez `null` pour afficher le placeholder dégradé + icône catégorie.
+/// Les articles avec `type: ArticleType.service` suivent le parcours
+/// « Demander ce service » (pas de panier, pas de stock).
 class MockProducts {
   MockProducts._();
 
   static const List<ProductModel> list = [
+    // ─── Produits ───────────────────────────────────────────────────────────
     ProductModel(
       id: "1",
       name: "Sac en cuir artisanal",
@@ -24,6 +28,8 @@ class MockProducts {
       condition: "Très bon état",
       location: "Lomé, Bè",
       isNew: true,
+      verified: true,
+      deliveryFee: 500,
     ),
     ProductModel(
       id: "2",
@@ -40,6 +46,8 @@ class MockProducts {
       condition: "Comme neuf",
       location: "Lomé, Tokoin",
       isNew: true,
+      verified: true,
+      deliveryFee: 500,
     ),
     ProductModel(
       id: "3",
@@ -55,6 +63,8 @@ class MockProducts {
       deliveryDelay: "1 à 3 jours",
       condition: "Neuf",
       location: "Lomé, Grand Marché",
+      verified: true,
+      deliveryFee: 500,
     ),
     ProductModel(
       id: "4",
@@ -70,6 +80,8 @@ class MockProducts {
       deliveryDelay: "3 à 5 jours",
       condition: "Neuf",
       location: "Lomé, Agoè",
+      verified: true,
+      deliveryFee: 1000,
     ),
     ProductModel(
       id: "5",
@@ -86,6 +98,8 @@ class MockProducts {
       condition: "Neuf",
       location: "Lomé, Adidogomé",
       isNew: true,
+      verified: true,
+      deliveryFee: 500,
     ),
     ProductModel(
       id: "6",
@@ -101,6 +115,8 @@ class MockProducts {
       deliveryDelay: "1 à 3 jours",
       condition: "Neuf",
       location: "Lomé, Adidogomé",
+      verified: true,
+      deliveryFee: 500,
     ),
     ProductModel(
       id: "7",
@@ -115,6 +131,8 @@ class MockProducts {
       deliveryDelay: "2 à 4 jours",
       condition: "Neuf",
       location: "Lomé, Nyékonakpoè",
+      verified: true,
+      deliveryFee: 500,
     ),
     ProductModel(
       id: "8",
@@ -130,6 +148,8 @@ class MockProducts {
       deliveryDelay: "2 à 4 jours",
       condition: "Neuf",
       location: "Lomé, Hédzranawoè",
+      verified: true,
+      deliveryFee: 500,
     ),
     ProductModel(
       id: "9",
@@ -144,6 +164,8 @@ class MockProducts {
       deliveryDelay: "3 à 5 jours",
       condition: "Très bon état",
       location: "Lomé, Hédzranawoè",
+      verified: true,
+      deliveryFee: 500,
     ),
     ProductModel(
       id: "10",
@@ -158,6 +180,8 @@ class MockProducts {
       deliveryDelay: "1 à 3 jours",
       condition: "Neuf",
       location: "Lomé, Bè",
+      verified: true,
+      deliveryFee: 500,
     ),
     ProductModel(
       id: "11",
@@ -172,6 +196,8 @@ class MockProducts {
       deliveryDelay: "2 à 4 jours",
       condition: "Neuf",
       location: "Lomé, Tokoin",
+      verified: true,
+      deliveryFee: 500,
     ),
     ProductModel(
       id: "12",
@@ -186,10 +212,66 @@ class MockProducts {
       deliveryDelay: "3 à 5 jours",
       condition: "Très bon état",
       location: "Lomé, Agoè",
+      verified: true,
+      deliveryFee: 1000,
+    ),
+
+    // ─── Services (parcours « Demander ce service ») ────────────────────────
+    ProductModel(
+      id: "13",
+      name: "Réparation téléphones et électroménager",
+      price: 5000,
+      category: "Réparation",
+      image: null,
+      stock: 0,
+      sellerName: "@tegservice",
+      sellerRating: 4.7,
+      description:
+          "Réparation de téléphones, ventilateurs et appareils ménagers. Pièces d'origine et intervention rapide.",
+      deliveryDelay: "Réponse sous 24 h",
+      condition: "Prestation",
+      location: "Lomé, Tokoin",
+      type: ArticleType.service,
+      verified: true,
+    ),
+    ProductModel(
+      id: "14",
+      name: "Formation informatique & bureautique",
+      price: 15000,
+      category: "Formation",
+      image: null,
+      stock: 0,
+      sellerName: "@formapro",
+      sellerRating: 4.6,
+      description:
+          "Cours particuliers ou en groupe : Word, Excel, PowerPoint et initiation à l'internet. Matériel fourni, attestation en fin de parcours.",
+      deliveryDelay: "Créneaux du lundi au samedi",
+      condition: "Prestation",
+      location: "Lomé, Adidogomé",
+      type: ArticleType.service,
+      isNew: true,
+      verified: true,
+    ),
+    ProductModel(
+      id: "15",
+      name: "Coiffure à domicile — tresses & défrisage",
+      price: 7500,
+      category: "Beauté",
+      image: null,
+      stock: 0,
+      sellerName: "@hairbystylo",
+      sellerRating: 4.8,
+      description:
+          "Tresses, défrisage et soin capillaire à domicile. Produits fournis sur demande, intervention le jour même.",
+      deliveryDelay: "Intervention le jour même",
+      condition: "Prestation",
+      location: "Lomé, Bè",
+      type: ArticleType.service,
+      verified: true,
     ),
   ];
 
-  /// Produit par identifiant
+  /// Article par identifiant
   static ProductModel byId(String id) {
     return list.firstWhere((product) => product.id == id, orElse: () => list.first);
   }
@@ -214,4 +296,8 @@ class MockProducts {
 
   /// Les nouveautés
   static List<ProductModel> get newOnes => list.where((product) => product.isNew).toList();
+
+  /// Les seuls services du catalogue
+  static List<ProductModel> get services =>
+      list.where((product) => product.isService).toList();
 }

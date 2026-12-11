@@ -3,8 +3,9 @@ import 'package:bazar_deluxe_v3/pages/CartPage/CartPageMixin.dart';
 import 'package:bazar_deluxe_v3/widgets/Pages/pageWidget.dart';
 import 'package:flutter/widgets.dart';
 
-/// ─── Page Panier (onglet 2 du BottomNavBar) ────────────────────────────────
-/// Quantités modifiables, sous-total, passage à la commande.
+/// ─── Page Panier ────────────────────────────────────────────────────────────
+/// Ouverte depuis l'onglet Activité (icône panier de l'en-tête) :
+/// quantités modifiables, sous-total, passage à la commande.
 class CartPage extends StatefulWidget {
   const CartPage({super.key});
 

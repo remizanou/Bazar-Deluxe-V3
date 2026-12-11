@@ -37,6 +37,11 @@ class PageReturnWidget extends StatelessWidget {
   /// Action exécutée après le retour
   final Function? returnAction;
 
+  /// Si défini, remplace la fermeture de la page.
+  /// Utilisé par les formulaires à étapes : le retour va à l'étape
+  /// précédente et ne quitte la page qu'à la première étape.
+  final VoidCallback? backAction;
+
   /// Couleur de l'AppBar (blanc par défaut, bleu nuit pour un bar contrasté)
   final Color? headColor;
 
@@ -63,6 +68,7 @@ class PageReturnWidget extends StatelessWidget {
     this.floatingButton,
     this.returnConfirmation,
     this.returnAction,
+    this.backAction,
     this.headColor,
     this.paddingHorizontal,
     this.drawer,
@@ -92,6 +98,7 @@ class PageReturnWidget extends StatelessWidget {
           color: _foreColor,
           returnConfirmation: returnConfirmation ?? false,
           returnAction: returnAction,
+          backAction: backAction,
         ),
         title: titleWidget ??
             Text(
@@ -110,6 +117,7 @@ class PageReturnWidget extends StatelessWidget {
           ...?actions,
           iconButton ?? trailing ?? const SizedBox.shrink(),
         ],
+        actionsPadding: EdgeInsets.only(right: 20),
       ),
       floatingActionButton: floatingButton,
       body: SafeArea(
@@ -129,13 +137,25 @@ class _BackButton extends StatelessWidget {
   final Color color;
   final bool returnConfirmation;
   final Function? returnAction;
+  final VoidCallback? backAction;
 
   const _BackButton({
     required this.showLabel,
     required this.color,
     required this.returnConfirmation,
     required this.returnAction,
+    required this.backAction,
   });
+
+  /// Ferme la page, ou délègue à `backAction` (retour à l'étape précédente).
+  void _goBack(BuildContext context) {
+    if (backAction != null) {
+      backAction!();
+      return;
+    }
+    Navigator.pop(context);
+    returnAction?.call();
+  }
 
   Future<void> _onTap(BuildContext context) async {
     if (returnConfirmation) {
@@ -157,14 +177,12 @@ class _BackButton extends StatelessWidget {
         ),
       );
       if (confirmed == true && context.mounted) {
-        Navigator.pop(context);
-        returnAction?.call();
+        _goBack(context);
       }
       return;
     }
 
-    Navigator.pop(context);
-    returnAction?.call();
+    _goBack(context);
   }
 
   @override

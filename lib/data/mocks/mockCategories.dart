@@ -20,6 +20,8 @@ class MockCategories {
     CategoryModel(id: "3", name: "Maison", icon: Icons.chair_rounded, color: Color(0xFFF2A93B)),
     CategoryModel(id: "4", name: "Beauté", icon: Icons.spa_rounded, color: Color(0xFF2E9E6B)),
     CategoryModel(id: "5", name: "Sport", icon: Icons.fitness_center_rounded, color: Color(0xFF19232D)),
+    CategoryModel(id: "6", name: "Réparation", icon: Icons.handyman_rounded, color: Color(0xFF147D98)),
+    CategoryModel(id: "7", name: "Formation", icon: Icons.school_rounded, color: Color(0xFFF2A93B)),
   ];
 
   /// Liste utilisée par les chips de l'accueil et de la recherche

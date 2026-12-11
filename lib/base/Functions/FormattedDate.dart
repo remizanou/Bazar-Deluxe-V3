@@ -16,6 +16,22 @@ String FormattedDateToDDMMYYYY(DateTime date){
   return formatter.format(date);
 }
 
+/// Date longue en français sans dépendre des données de locale :
+/// "jeudi 24 décembre"
+const List<String> _joursFrancais = [
+  "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche",
+];
+const List<String> _moisFrancais = [
+  "janvier", "février", "mars", "avril", "mai", "juin",
+  "juillet", "août", "septembre", "octobre", "novembre", "décembre",
+];
+
+String FormatDateFrenchLong(DateTime date) {
+  final String jour = _joursFrancais[date.weekday - 1];
+  final String mois = _moisFrancais[date.month - 1];
+  return "$jour ${date.day} $mois";
+}
+
 String FormatDateTimeFrench(DateTime dateTime) {
   // Formatter pour le format "01 jan 2024"
   DateFormat dateFormat = DateFormat("EEEE dd MMMM yyyy", 'fr_FR');

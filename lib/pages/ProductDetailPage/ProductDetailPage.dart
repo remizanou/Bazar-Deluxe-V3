@@ -4,9 +4,10 @@ import 'package:bazar_deluxe_v3/pages/ProductDetailPage/ProductDetailPageMixin.d
 import 'package:bazar_deluxe_v3/widgets/Pages/pageReturnWidgets.dart';
 import 'package:flutter/widgets.dart';
 
-/// ─── Page Fiche produit (page avec retour) ─────────────────────────────────
-/// Photo, prix, stock restant, vendeur, livraison estimée, quantité,
-/// bouton Retour. Identifiant produit passé par `arguments` de la route.
+/// ─── Page Fiche détail (page avec retour) ──────────────────────────────────
+/// Produit : photo, prix, stock, quantité, vendeur, livraison, boutons
+/// d'achat. Service : avis de prestation + bouton « Demander ce service ».
+/// Identifiant de l'article passé par `arguments` de la route.
 class ProductDetailPage extends StatefulWidget {
   const ProductDetailPage({super.key});
 

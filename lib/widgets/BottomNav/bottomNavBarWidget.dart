@@ -2,12 +2,12 @@ import 'package:bazar_deluxe_v3/base/Consts/colors.dart';
 import 'package:bazar_deluxe_v3/base/Consts/routes.dart';
 import 'package:bazar_deluxe_v3/base/Consts/strings.dart';
 import 'package:bazar_deluxe_v3/base/Functions/goTo.dart';
-import 'package:bazar_deluxe_v3/blocs/cartBloc/cart_store.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// ─── BottomNavBar de l'application ─────────────────────────────────────────
 /// 4 onglets (Accueil, Recherche, Activité, Compte) + bouton central « Publier ».
+/// L'onglet Activité liste les commandes et demandes de service.
 /// Toutes les navigations passent par Goto (base/Functions/goTo.dart).
 class BottomNavBarWidget extends StatelessWidget {
   final int currentIndex;
@@ -17,7 +17,7 @@ class BottomNavBarWidget extends StatelessWidget {
   static const List<_NavItem> _items = [
     _NavItem(icon: Icons.home_rounded, label: navHome, route: Routes.home),
     _NavItem(icon: Icons.search_rounded, label: navSearch, route: Routes.search),
-    _NavItem(icon: Icons.receipt_long_rounded, label: navCart, route: Routes.cart),
+    _NavItem(icon: Icons.receipt_long_rounded, label: navCart, route: Routes.orders),
     _NavItem(icon: Icons.person_rounded, label: navAccount, route: Routes.account),
   ];
 
@@ -69,13 +69,11 @@ class BottomNavBarWidget extends StatelessWidget {
                 color: selected ? primaryLightColor : Colors.transparent,
                 borderRadius: BorderRadius.circular(30),
               ),
-              child: item.route == Routes.cart
-                  ? _buildCartIcon(selected)
-                  : Icon(
-                      item.icon,
-                      size: 22,
-                      color: selected ? primaryColor : hintColor,
-                    ),
+              child: Icon(
+                item.icon,
+                size: 22,
+                color: selected ? primaryColor : hintColor,
+              ),
             ),
             const SizedBox(height: 3),
             Text(
@@ -90,54 +88,6 @@ class BottomNavBarWidget extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-
-  /// Icône panier avec badge du nombre d'articles
-  Widget _buildCartIcon(bool selected) {
-    return ListenableBuilder(
-      listenable: cartStore,
-      builder: (context, _) {
-        final int count = cartStore.count;
-        return SizedBox(
-          width: 34,
-          height: 26,
-          child: Stack(
-            clipBehavior: Clip.none,
-            alignment: Alignment.center,
-            children: [
-              Icon(
-                Icons.shopping_bag_rounded,
-                size: 22,
-                color: selected ? primaryColor : hintColor,
-              ),
-              if (count > 0)
-                Positioned(
-                  top: -4,
-                  right: -2,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                    decoration: BoxDecoration(
-                      color: errorColor,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: whiteColor, width: 1.5),
-                    ),
-                    child: Text(
-                      count > 9 ? "9+" : "$count",
-                      style: const TextStyle(
-                        fontFamily: "Manrope",
-                        fontSize: 9,
-                        fontWeight: FontWeight.w700,
-                        color: whiteColor,
-                        height: 1.2,
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        );
-      },
     );
   }
 

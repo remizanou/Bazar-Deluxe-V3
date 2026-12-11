@@ -69,6 +69,17 @@ mixin CartPageMixin<T extends StatefulWidget> on State<T> {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
       child: Row(
         children: [
+          /// Panier ouvert depuis l'onglet Activité : retour possible
+          if (Navigator.canPop(context)) ...[
+            ContainerIconButtonWidget(
+              icon: Icons.arrow_back_rounded,
+              backgroundColor: whiteColor,
+              color: textColor,
+              borderColor: borderColor,
+              onTap: () => Navigator.pop(context),
+            ),
+            const SizedBox(width: 10),
+          ],
           const Expanded(
             child: Text(
               cartTitle,
