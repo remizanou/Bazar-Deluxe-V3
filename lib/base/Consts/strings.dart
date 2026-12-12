@@ -14,6 +14,7 @@ const String navPublish = "Publier";
 /// Recherche
 const String searchHint = "Rechercher un produit, un vendeur...";
 const String searchRecentTitle = "Recherches récentes";
+const String searchBrowseTitle = "Nos articles";
 const String searchResultCount = "résultat(s)";
 const String searchEmptyTitle = "Aucun résultat";
 const String searchEmptySubtitle =
@@ -262,12 +263,7 @@ const String recoverSubmit = "Recevoir un code de vérification";
 const String authLoginDemo = "Connexion simulée · prototype";
 const String authRegisterDemo = "Compte créé · prototype";
 const String authRecoverDemo = "Code de vérification simulé · prototype";
-const String loginDemoNote =
-    "Prototype de démonstration · Aucun SMS ou e-mail réel n'est envoyé.";
-const String registerDemoNote =
-    "Prototype de démonstration · Inscription locale, sans serveur.";
-const String recoverDemoNote =
-    "Aucun SMS ni e-mail réel n'est envoyé dans cette maquette.";
+
 
 /// Publier (annonce en 3 étapes)
 const String publishTitle = "Publier";

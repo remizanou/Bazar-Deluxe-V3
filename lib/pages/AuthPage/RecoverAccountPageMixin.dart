@@ -43,8 +43,8 @@ mixin RecoverAccountPageMixin<T extends StatefulWidget>
           fontSize: 14.5,
           onPressed: onSendCode,
         ),
-        const SizedBox(height: 12),
-        buildDemoNote(recoverDemoNote),
+        // const SizedBox(height: 12),
+        // buildDemoNote(recoverDemoNote),
       ],
     );
   }

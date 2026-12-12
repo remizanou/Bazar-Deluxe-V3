@@ -52,8 +52,8 @@ mixin RegisterPageMixin<T extends StatefulWidget> on State<T>, AuthFormMixin<T> 
           action: registerSignIn,
           onTap: goToLogin,
         ),
-        const SizedBox(height: 14),
-        buildDemoNote(registerDemoNote),
+        // const SizedBox(height: 14),
+        // buildDemoNote(registerDemoNote),
       ],
     );
   }

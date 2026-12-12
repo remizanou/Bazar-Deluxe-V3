@@ -1,6 +1,7 @@
 import 'package:bazar_deluxe_v3/base/Consts/routes.dart';
 import 'package:bazar_deluxe_v3/base/Consts/strings.dart';
 import 'package:bazar_deluxe_v3/pages/PublishPage/PublishPageMixin.dart';
+import 'package:bazar_deluxe_v3/widgets/BottomNav/bottomNavBarWidget.dart';
 import 'package:bazar_deluxe_v3/widgets/Pages/pageReturnWidgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
@@ -52,6 +53,9 @@ class _PublishPageState extends State<PublishPage>
         paddingHorizontal: 0,
         backAction: onBack,
         trailing: step == 1 ? const _DraftBadge() : null,
+        bottomNavigationBar: const BottomNavBarWidget(
+          currentIndex: BottomNavBarWidget.noTab,
+        ),
         body: buildBody(context),
       ),
     );

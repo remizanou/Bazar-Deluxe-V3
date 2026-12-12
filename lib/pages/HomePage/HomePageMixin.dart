@@ -52,24 +52,34 @@ mixin HomePageMixin<T extends StatefulWidget> on State<T> {
   // ─── Widgets ──────────────────────────────────────────────────────────────
 
   /// Corps complet de la page
+  /// Le header (logo, localisation, panier, notifications) reste fixe en haut ;
+  /// seul le contenu sous le header défile.
   Widget buildBody(BuildContext context) {
-    return ListView(
-      physics: const BouncingScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+    return Column(
       children: [
-        buildHeader(context),
-        const SizedBox(height: 14),
-        buildSearchBar(context),
-        const SizedBox(height: 16),
-        buildCategories(context),
-        const SizedBox(height: 16),
-        buildBanner(context),
-        SectionHeaderWidget(
-          title: sectionNew,
-          actionLabel: sectionSeeAll,
-          onAction: goToSearch,
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
+          child: buildHeader(context),
         ),
-        buildProductGrid(context),
+        Expanded(
+          child: ListView(
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 32),
+            children: [
+              buildSearchBar(context),
+              const SizedBox(height: 16),
+              buildCategories(context),
+              const SizedBox(height: 16),
+              buildBanner(context),
+              SectionHeaderWidget(
+                title: sectionNew,
+                actionLabel: sectionSeeAll,
+                onAction: goToSearch,
+              ),
+              buildProductGrid(context),
+            ],
+          ),
+        ),
       ],
     );
   }
@@ -116,7 +126,7 @@ mixin HomePageMixin<T extends StatefulWidget> on State<T> {
                 ),
               ),
               Text(
-                "Lomé, Togo remi",
+                "Lomé, Togo",
                 style: TextStyle(
                   fontFamily: "Manrope",
                   fontSize: 11.5,

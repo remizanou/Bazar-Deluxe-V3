@@ -322,7 +322,7 @@ mixin PublishPageMixin<T extends StatefulWidget> on State<T> {
           publishTypeTitle,
           style: TextStyle(
             fontFamily: "Manrope",
-            fontSize: 22,
+            fontSize: 19,
             height: 1.25,
             fontWeight: FontWeight.w800,
             color: _publishText,

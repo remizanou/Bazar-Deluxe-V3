@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 /// Résultats en direct sur le titre, la catégorie et le vendeur.
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
+  
 
   static const String id = Routes.search;
 

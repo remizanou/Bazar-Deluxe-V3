@@ -14,6 +14,9 @@ class BottomNavBarWidget extends StatelessWidget {
 
   const BottomNavBarWidget({super.key, required this.currentIndex});
 
+  /// Aucun onglet actif (ex : page Publier, ouverte depuis le bouton central)
+  static const int noTab = -1;
+
   static const List<_NavItem> _items = [
     _NavItem(icon: Icons.home_rounded, label: navHome, route: Routes.home),
     _NavItem(icon: Icons.search_rounded, label: navSearch, route: Routes.search),
@@ -93,10 +96,17 @@ class BottomNavBarWidget extends StatelessWidget {
 
   /// Bouton central « Publier » (surélevé, dégradé turquoise → bleu pétrole)
   Widget _buildPublishButton(BuildContext context) {
+    /// Sur la page Publier elle-même, le bouton ne relance pas la page.
+    final bool onPublishPage =
+        ModalRoute.of(context)?.settings.name == Routes.publish;
+
     return Expanded(
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () => GotoReturn(context, Routes.publish, null),
+        onTap: () {
+          if (onPublishPage) return;
+          GotoReturn(context, Routes.publish, null);
+        },
         child: Stack(
           clipBehavior: Clip.none,
           children: [

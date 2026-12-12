@@ -69,16 +69,19 @@ mixin SearchPageMixin<T extends StatefulWidget> on State<T> {
   // ─── Widgets ──────────────────────────────────────────────────────────────
 
   Widget buildBody(BuildContext context) {
-    return Column(
-      children: [
-        buildSearchField(context),
-        const SizedBox(height: 8),
-        buildCategories(context),
-        const SizedBox(height: 4),
-        Expanded(
-          child: showRecent ? buildRecentSearches(context) : buildResults(context),
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+      child: Column(
+        children: [
+          buildSearchField(context),
+          const SizedBox(height: 8),
+          buildCategories(context),
+          const SizedBox(height: 4),
+          Expanded(
+            child: showRecent ? buildBrowse(context) : buildResults(context),
+          ),
+        ],
+      ),
     );
   }
 
@@ -123,13 +126,13 @@ mixin SearchPageMixin<T extends StatefulWidget> on State<T> {
     );
   }
 
-  /// Recherches récentes / tendances (aucune requête saisie)
-  Widget buildRecentSearches(BuildContext context) {
+  /// État par défaut (aucune requête) : suggestions puis catalogue complet
+  Widget buildBrowse(BuildContext context) {
     return ListView(
       physics: const BouncingScrollPhysics(),
       padding: const EdgeInsets.only(bottom: 24),
       children: [
-        SectionHeaderWidget(title: searchRecentTitle),
+        const SectionHeaderWidget(title: searchRecentTitle),
         Wrap(
           spacing: 8,
           runSpacing: 8,
@@ -157,6 +160,10 @@ mixin SearchPageMixin<T extends StatefulWidget> on State<T> {
               )
               .toList(),
         ),
+
+        /// Articles visibles avant toute recherche
+        const SectionHeaderWidget(title: searchBrowseTitle),
+        buildProductGrid(context, MockProducts.list),
       ],
     );
   }
@@ -181,6 +188,8 @@ mixin SearchPageMixin<T extends StatefulWidget> on State<T> {
           padding: const EdgeInsets.symmetric(vertical: 10),
           child: Text(
             "${list.length} $searchResultCount",
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: const TextStyle(
               fontFamily: "Manrope",
               fontSize: 13,
@@ -189,24 +198,30 @@ mixin SearchPageMixin<T extends StatefulWidget> on State<T> {
             ),
           ),
         ),
-        GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-            childAspectRatio: 0.63,
-          ),
-          itemCount: list.length,
-          itemBuilder: (context, index) {
-            return ProductCardWidget(
-              product: list[index],
-              onTap: () => goToDetail(list[index]),
-            );
-          },
-        ),
+        buildProductGrid(context, list),
       ],
+    );
+  }
+
+  /// Grille de cartes produits — colonnes adaptées à la largeur de l'écran
+  Widget buildProductGrid(BuildContext context, List<ProductModel> list) {
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      padding: EdgeInsets.zero,
+      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 210,
+        mainAxisExtent: 252,
+        mainAxisSpacing: 12,
+        crossAxisSpacing: 12,
+      ),
+      itemCount: list.length,
+      itemBuilder: (context, index) {
+        return ProductCardWidget(
+          product: list[index],
+          onTap: () => goToDetail(list[index]),
+        );
+      },
     );
   }
 
@@ -240,13 +255,17 @@ class _SuggestionChip extends StatelessWidget {
             children: [
               Icon(icon, size: 15, color: primaryColor),
               const SizedBox(width: 6),
-              Text(
-                label,
-                style: const TextStyle(
-                  fontFamily: "Manrope",
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: subTextColor,
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontFamily: "Manrope",
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: subTextColor,
+                  ),
                 ),
               ),
             ],

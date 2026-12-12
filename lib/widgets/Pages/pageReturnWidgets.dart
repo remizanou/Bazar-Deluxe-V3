@@ -51,6 +51,9 @@ class PageReturnWidget extends StatelessWidget {
   /// Drawer optionnel
   final Widget? drawer;
 
+  /// Barre de navigation optionnelle (ex : page Publier)
+  final Widget? bottomNavigationBar;
+
   /// Affiche le libellé « Retour » à côté de la flèche
   final bool showBackLabel;
 
@@ -72,6 +75,7 @@ class PageReturnWidget extends StatelessWidget {
     this.headColor,
     this.paddingHorizontal,
     this.drawer,
+    this.bottomNavigationBar,
     this.showBackLabel = true,
     this.resizeToAvoidBottomInset = true,
   });
@@ -120,6 +124,7 @@ class PageReturnWidget extends StatelessWidget {
         actionsPadding: EdgeInsets.only(right: 20),
       ),
       floatingActionButton: floatingButton,
+      bottomNavigationBar: bottomNavigationBar,
       body: SafeArea(
         top: false,
         child: Padding(
