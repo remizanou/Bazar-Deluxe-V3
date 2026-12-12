@@ -1,6 +1,9 @@
 import 'package:bazar_deluxe_v3/base/router/customPageRoute.dart';
 import 'package:bazar_deluxe_v3/pages/AccountPage/AccountPage.dart';
 import 'package:bazar_deluxe_v3/pages/AnnouncementPage/AnnouncementPage.dart';
+import 'package:bazar_deluxe_v3/pages/AuthPage/LoginPage.dart';
+import 'package:bazar_deluxe_v3/pages/AuthPage/RecoverAccountPage.dart';
+import 'package:bazar_deluxe_v3/pages/AuthPage/RegisterPage.dart';
 import 'package:bazar_deluxe_v3/pages/CartPage/CartPage.dart';
 import 'package:bazar_deluxe_v3/pages/CheckoutPage/CheckoutDeliveryPage.dart';
 import 'package:bazar_deluxe_v3/pages/CheckoutPage/CheckoutPaymentPage.dart';
@@ -82,6 +85,25 @@ class AppRouter {
       case AnnouncementPage.id:
         return CustomPageRoute(
           builder: (_) => const AnnouncementPage(),
+          settings: settings,
+        );
+
+      /// Parcours d'authentification (depuis l'onglet Profil)
+      case LoginPage.id:
+        return CustomPageRoute(
+          builder: (_) => const LoginPage(),
+          settings: settings,
+        );
+
+      case RegisterPage.id:
+        return CustomPageRoute(
+          builder: (_) => const RegisterPage(),
+          settings: settings,
+        );
+
+      case RecoverAccountPage.id:
+        return CustomPageRoute(
+          builder: (_) => const RecoverAccountPage(),
           settings: settings,
         );
 

@@ -18,6 +18,11 @@ class Routes {
   static const String publishSuccess = "/publishSuccess";
   static const String myAnnouncement = "/myAnnouncement";
 
+  /// Parcours d'authentification (depuis l'onglet Profil)
+  static const String login = "/login";
+  static const String register = "/register";
+  static const String recoverAccount = "/recoverAccount";
+
   /// Parcours demande de service (fiche service → formulaire → suivi)
   static const String serviceRequest = "/serviceRequest";
   static const String serviceRequestSuccess = "/serviceRequestSuccess";

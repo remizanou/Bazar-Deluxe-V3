@@ -8,7 +8,7 @@ const String appSlogan = "Achetez et vendez près de chez vous";
 const String navHome = "Accueil";
 const String navSearch = "Recherche";
 const String navCart = "Activité";
-const String navAccount = "Compte";
+const String navAccount = "Profil";
 const String navPublish = "Publier";
 
 /// Recherche
@@ -147,6 +147,78 @@ const String accountLogoutNo = "Annuler";
 const String accountAdsCount = "annonces";
 const String accountSalesCount = "ventes";
 const String accountRating = "note moyenne";
+
+/// Profil (onglet) — état visiteur
+const String profileTitle = "Mon profil";
+const String profileWelcomeTitle = "Bienvenue sur Bazar Deluxe";
+const String profileWelcomeSubtitle =
+    "Connectez-vous pour gérer vos achats, vos annonces et vos informations personnelles.";
+const String profileLoginAction = "Se connecter";
+const String profileRegisterAction = "Créer un compte";
+const String profileDualSpaceTitle = "Un compte, deux espaces";
+const String profileDualSpaceSubtitle =
+    "Utilisez le même compte pour acheter des produits, publier des annonces ou proposer des services.";
+
+/// Authentification (depuis l'onglet Profil)
+const String authSecureBadge = "Espace sécurisé";
+const String authCountryLabel = "Pays / indicatif";
+const String authCountryTogo = "Togo +228";
+const String authCountryBenin = "Bénin +229";
+const String authPhoneLabel = "Numéro de téléphone";
+const String authPhoneHint = "Ex. +229 90 00 00 00";
+const String authEmailLabel = "Adresse e-mail";
+const String authEmailHint = "vous@exemple.com";
+const String authPhoneHelper =
+    "Indicatif sélectionné : %s. Vous pouvez aussi saisir directement +228 ou +229 ; le pays sera reconnu.";
+const String authPasswordLabel = "Mot de passe";
+const String authPasswordHint = "Votre mot de passe";
+const String authForgotPassword = "Mot de passe oublié ?";
+
+/// Connexion
+const String loginTitle = "Heureux de vous revoir";
+const String loginSubtitle =
+    "Connectez-vous pour retrouver vos achats, vos annonces et vos demandes.";
+const String loginSubmit = "Se connecter";
+const String loginNote =
+    "Connexion possible avec le numéro de téléphone ou l'adresse e-mail, suivie d'une vérification OTP.";
+const String loginNoAccount = "Vous n'avez pas encore de compte ?";
+const String loginCreateAccount = "Créer un compte";
+const String loginDemoNote =
+    "Prototype de démonstration · Aucun SMS ou e-mail réel n'est envoyé.";
+
+/// Créer un compte
+const String registerTitle = "Créer un compte";
+const String registerSubtitle =
+    "Un seul compte pour acheter et vendre sur Bazar Deluxe.";
+const String registerNameLabel = "Nom complet";
+const String registerNameHint = "Ex. Kossi Mensah";
+const String registerCountryLabel = "Pays d'inscription";
+const String registerMethodLabel = "Méthode de création du compte";
+const String registerPasswordHint = "8 caractères minimum";
+const String registerConfirmLabel = "Confirmer le mot de passe";
+const String registerConfirmHint = "Répétez le mot de passe";
+const String registerOtpNote =
+    "Le code OTP sera associé au numéro de téléphone.";
+const String registerTerms =
+    "En créant un compte, vous acceptez les conditions d'utilisation et la politique de confidentialité.";
+const String registerSubmit = "Créer mon compte";
+const String registerHasAccount = "Vous avez déjà un compte ?";
+const String registerSignIn = "Se connecter";
+const String registerDemoNote =
+    "Prototype de démonstration · Inscription locale, sans serveur.";
+
+/// Récupérer mon compte
+const String recoverTitle = "Récupérer mon compte";
+const String recoverSubtitle =
+    "Choisissez le téléphone ou l'e-mail associé à votre compte.";
+const String recoverSubmit = "Recevoir un code de vérification";
+const String recoverDemoNote =
+    "Aucun SMS ni e-mail réel n'est envoyé dans cette maquette.";
+
+/// Messages de démonstration (authentification)
+const String authLoginDemo = "Connexion simulée · prototype";
+const String authRegisterDemo = "Compte créé · prototype";
+const String authRecoverDemo = "Code de vérification simulé · prototype";
 
 /// Publier (annonce en 3 étapes)
 const String publishTitle = "Publier";

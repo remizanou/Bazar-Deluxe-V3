@@ -26,3 +26,27 @@ enum ArticleType {
     return ArticleType.produit;
   }
 }
+
+/// Méthode d'authentification (connexion, création de compte, récupération).
+///
+/// Deux parcours : numéro de téléphone (avec indicatif pays) ou adresse e-mail.
+enum AuthMethod {
+  /// Numéro de téléphone associé à un indicatif pays
+  phone("Téléphone"),
+
+  /// Adresse e-mail
+  email("E-mail");
+
+  /// Libellé affiché (sélecteur segmenté)
+  final String label;
+
+  const AuthMethod(this.label);
+
+  /// Retrouve une méthode depuis son libellé affiché
+  static AuthMethod fromLabel(String? label) {
+    for (final method in AuthMethod.values) {
+      if (method.label == label) return method;
+    }
+    return AuthMethod.phone;
+  }
+}
