@@ -116,7 +116,7 @@ mixin HomePageMixin<T extends StatefulWidget> on State<T> {
                 ),
               ),
               Text(
-                "Lomé, Togo",
+                "Lomé, Togo remi",
                 style: TextStyle(
                   fontFamily: "Manrope",
                   fontSize: 11.5,

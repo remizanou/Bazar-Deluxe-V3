@@ -87,7 +87,7 @@ mixin AccountPageMixin<T extends StatefulWidget> on State<T> {
         border: Border.all(color: borderColor, width: 1),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Container(
             width: 74,
@@ -105,6 +105,7 @@ mixin AccountPageMixin<T extends StatefulWidget> on State<T> {
           const SizedBox(height: 18),
           const Text(
             profileWelcomeTitle,
+            textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: "Manrope",
               fontSize: 19,
@@ -116,6 +117,7 @@ mixin AccountPageMixin<T extends StatefulWidget> on State<T> {
           const SizedBox(height: 8),
           const Text(
             profileWelcomeSubtitle,
+            textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: "Manrope",
               fontSize: 13.5,
