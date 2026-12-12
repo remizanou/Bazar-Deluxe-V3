@@ -1,24 +1,76 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../base/Consts/routes.dart';
+import '../../base/Consts/strings.dart';
 import '../../models/userModel.dart';
 
-/// ─── Données fictives : page Compte ────────────────────────────────────────
+/// ─── Données fictives : page Compte (profil connecté) ──────────────────────
 class MockAccountData {
   MockAccountData._();
 
   static const UserModel user = UserModel(
     id: "u1",
-    name: "Koffi Amégan",
-    phone: "+228 90 12 34 56",
-    city: "Lomé, Tokoin",
-    rating: 4.8,
-    adsCount: 12,
-    salesCount: 34,
-    reviewCount: 27,
+    name: "Moustaine Test",
+    username: "@moustaine_test",
+    email: "mousta@example.com",
+    phone: "+22990123456",
+    city: "Cadjahoun, Cotonou",
+    website: "example.com/",
+    category: "Mode",
+    rating: 0,
+    adsCount: 0,
+    salesCount: 0,
+    reviewCount: 0,
+    followersCount: 0,
+    followingCount: 0,
   );
 
   static const int unreadMessages = 2;
+
+  /// Appareils / sessions de connexion (maquette « Sessions de connexion »)
+  static const List<DeviceSession> sessions = [
+    DeviceSession(
+      id: "current",
+      title: sessionsCurrentDevice,
+      subtitle: sessionsCurrentDeviceSub,
+      badge: sessionsActiveBadge,
+      isActive: true,
+      canRevoke: false,
+    ),
+    DeviceSession(
+      id: "android",
+      title: sessionsOtherDevice,
+      subtitle: sessionsOtherDeviceSub,
+      badge: sessionsExampleBadge,
+      isActive: false,
+      canRevoke: true,
+    ),
+  ];
+}
+
+/// Session / appareil connecté au compte.
+class DeviceSession {
+  final String id;
+  final String title;
+  final String subtitle;
+
+  /// Pastille affichée à droite (« Active », « Exemple »)
+  final String badge;
+
+  /// Pastille mise en avant (vert) quand la session est active
+  final bool isActive;
+
+  /// Bouton « Révoquer » disponible (appareil distant)
+  final bool canRevoke;
+
+  const DeviceSession({
+    required this.id,
+    required this.title,
+    required this.subtitle,
+    required this.badge,
+    this.isActive = false,
+    this.canRevoke = false,
+  });
 }
 
 /// Entrée du menu du compte.
@@ -41,3 +93,17 @@ const List<AccountMenuItem> accountMenu = [
   AccountMenuItem(id: "help", label: "Aide et support", icon: Icons.help_outline_rounded),
   AccountMenuItem(id: "settings", label: "Paramètres", icon: Icons.settings_rounded),
 ];
+
+/// ─── État de connexion (prototype, en mémoire) ─────────────────────────────
+/// L'onglet Compte affiche l'état visiteur tant que l'utilisateur n'est pas
+/// connecté, puis « Mon profil » après connexion / inscription.
+class MockSession {
+  MockSession._();
+
+  /// false = état visiteur, true = profil connecté
+  static final ValueNotifier<bool> isLoggedIn = ValueNotifier<bool>(false);
+
+  static void login() => isLoggedIn.value = true;
+
+  static void logout() => isLoggedIn.value = false;
+}

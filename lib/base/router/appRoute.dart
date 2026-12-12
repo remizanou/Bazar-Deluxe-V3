@@ -1,5 +1,7 @@
 import 'package:bazar_deluxe_v3/base/router/customPageRoute.dart';
 import 'package:bazar_deluxe_v3/pages/AccountPage/AccountPage.dart';
+import 'package:bazar_deluxe_v3/pages/AccountPage/EditProfilePage.dart';
+import 'package:bazar_deluxe_v3/pages/AccountPage/SessionsPage.dart';
 import 'package:bazar_deluxe_v3/pages/AnnouncementPage/AnnouncementPage.dart';
 import 'package:bazar_deluxe_v3/pages/AuthPage/LoginPage.dart';
 import 'package:bazar_deluxe_v3/pages/AuthPage/RecoverAccountPage.dart';
@@ -104,6 +106,19 @@ class AppRouter {
       case RecoverAccountPage.id:
         return CustomPageRoute(
           builder: (_) => const RecoverAccountPage(),
+          settings: settings,
+        );
+
+      /// Parcours du profil connecté (depuis l'onglet Compte)
+      case EditProfilePage.id:
+        return CustomPageRoute(
+          builder: (_) => const EditProfilePage(),
+          settings: settings,
+        );
+
+      case SessionsPage.id:
+        return CustomPageRoute(
+          builder: (_) => const SessionsPage(),
           settings: settings,
         );
 

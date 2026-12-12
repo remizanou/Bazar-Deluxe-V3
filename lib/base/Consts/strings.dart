@@ -8,7 +8,7 @@ const String appSlogan = "Achetez et vendez près de chez vous";
 const String navHome = "Accueil";
 const String navSearch = "Recherche";
 const String navCart = "Activité";
-const String navAccount = "Profil";
+const String navAccount = "Compte";
 const String navPublish = "Publier";
 
 /// Recherche
@@ -149,7 +149,7 @@ const String accountSalesCount = "ventes";
 const String accountRating = "note moyenne";
 
 /// Profil (onglet) — état visiteur
-const String profileTitle = "Mon profil";
+const String profileTitle = "Compte";
 const String profileWelcomeTitle = "Bienvenue sur Bazar Deluxe";
 const String profileWelcomeSubtitle =
     "Connectez-vous pour gérer vos achats, vos annonces et vos informations personnelles.";
@@ -158,6 +158,55 @@ const String profileRegisterAction = "Créer un compte";
 const String profileDualSpaceTitle = "Un compte, deux espaces";
 const String profileDualSpaceSubtitle =
     "Utilisez le même compte pour acheter des produits, publier des annonces ou proposer des services.";
+
+/// Profil connecté (onglet Compte) — maquette « Mon profil »
+const String profileConnectedTitle = "Mon profil";
+const String profileSellerLabel = "Profil vendeur Bazar Deluxe";
+const String profileStatAds = "Articles";
+const String profileStatFollowers = "Abonnés";
+const String profileStatFollowing = "Suivis";
+const String profileEditAction = "Modifier";
+const String profileShareAction = "Partager";
+const String profileDashboardAction = "Tableau de bord";
+const String profileViewsNote = "0 vues au cours des 30 derniers jours.";
+const String profileUpdatedToast = "Profil mis à jour";
+const String profileQuickPublish = "Publier une annonce";
+const String profileQuickFavorites = "Mes favoris";
+const String profileSessionsAction = "Sessions de connexion";
+
+/// Modifier le profil — maquette « Modifier le profil »
+const String editProfileTitle = "Modifier le profil";
+const String editProfilePhotoAction = "Modifier la photo";
+const String editProfilePhotoRemove = "Retirer";
+const String editProfilePhotoNote =
+    "Photo JPG, PNG ou WebP · 5 Mo maximum · galerie ou appareil photo";
+const String editProfileNameLabel = "Nom";
+const String editProfileUsernameLabel = "Nom d'utilisateur";
+const String editProfileUsernameNote =
+    "Votre identifiant public commençant par @.";
+const String editProfileCategoryLabel = "Catégorie";
+const String editProfileWebsiteLabel = "Site Web";
+const String editProfileCountryLabel = "Pays";
+const String editProfilePhoneLabel = "Téléphone";
+const String editProfilePhotoUpdated = "Photo de profil mise à jour";
+const String editProfileSave = "Enregistrer";
+
+/// Sessions de connexion — maquette « Sessions de connexion »
+const String sessionsTitle = "Sessions de connexion";
+const String sessionsDevicesTitle = "Appareils connectés";
+const String sessionsCurrentDevice = "Cet appareil";
+const String sessionsCurrentDeviceSub = "Session active sur ce navigateur";
+const String sessionsActiveBadge = "Active";
+const String sessionsOtherDevice = "Android · autre appareil (exemple)";
+const String sessionsOtherDeviceSub =
+    "Session fictive pour illustrer la gestion des appareils";
+const String sessionsExampleBadge = "Exemple";
+const String sessionsRevoke = "Révoquer";
+const String sessionsNote =
+    "Les autres appareils ne sont pas synchronisés dans cette maquette locale. "
+    "Les sessions distantes seront reliées à Firebase dans l'application réelle.";
+const String sessionsSecurityTitle = "Sécurité du compte";
+const String sessionsLogoutDevice = "Se déconnecter de cet appareil";
 
 /// Authentification (depuis l'onglet Profil)
 const String authSecureBadge = "Espace sécurisé";
@@ -183,8 +232,6 @@ const String loginNote =
     "Connexion possible avec le numéro de téléphone ou l'adresse e-mail, suivie d'une vérification OTP.";
 const String loginNoAccount = "Vous n'avez pas encore de compte ?";
 const String loginCreateAccount = "Créer un compte";
-const String loginDemoNote =
-    "Prototype de démonstration · Aucun SMS ou e-mail réel n'est envoyé.";
 
 /// Créer un compte
 const String registerTitle = "Créer un compte";
@@ -204,21 +251,23 @@ const String registerTerms =
 const String registerSubmit = "Créer mon compte";
 const String registerHasAccount = "Vous avez déjà un compte ?";
 const String registerSignIn = "Se connecter";
-const String registerDemoNote =
-    "Prototype de démonstration · Inscription locale, sans serveur.";
 
 /// Récupérer mon compte
 const String recoverTitle = "Récupérer mon compte";
 const String recoverSubtitle =
     "Choisissez le téléphone ou l'e-mail associé à votre compte.";
 const String recoverSubmit = "Recevoir un code de vérification";
-const String recoverDemoNote =
-    "Aucun SMS ni e-mail réel n'est envoyé dans cette maquette.";
 
 /// Messages de démonstration (authentification)
 const String authLoginDemo = "Connexion simulée · prototype";
 const String authRegisterDemo = "Compte créé · prototype";
 const String authRecoverDemo = "Code de vérification simulé · prototype";
+const String loginDemoNote =
+    "Prototype de démonstration · Aucun SMS ou e-mail réel n'est envoyé.";
+const String registerDemoNote =
+    "Prototype de démonstration · Inscription locale, sans serveur.";
+const String recoverDemoNote =
+    "Aucun SMS ni e-mail réel n'est envoyé dans cette maquette.";
 
 /// Publier (annonce en 3 étapes)
 const String publishTitle = "Publier";

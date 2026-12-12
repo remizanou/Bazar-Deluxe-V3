@@ -2,6 +2,7 @@ import 'package:bazar_deluxe_v3/base/Consts/colors.dart';
 import 'package:bazar_deluxe_v3/base/Consts/routes.dart';
 import 'package:bazar_deluxe_v3/base/Consts/strings.dart';
 import 'package:bazar_deluxe_v3/base/Functions/goTo.dart';
+import 'package:bazar_deluxe_v3/data/mocks/mockAccountData.dart';
 import 'package:bazar_deluxe_v3/pages/AuthPage/AuthFormMixin.dart';
 import 'package:bazar_deluxe_v3/widgets/Buttons/buttonWidget.dart';
 import 'package:bazar_deluxe_v3/widgets/TextFields/textFieldWidget.dart';
@@ -28,8 +29,12 @@ mixin RegisterPageMixin<T extends StatefulWidget> on State<T>, AuthFormMixin<T> 
 
   void goToLogin() => GotoReplaceReturn(context, Routes.login, null);
 
-  /// Création du compte (prototype : aucune inscription réelle)
-  void onRegister() => showAuthDemoMessage(authRegisterDemo);
+  /// Création du compte (prototype) : ouvre la session puis revient à l'onglet
+  /// Compte, qui affiche alors « Mon profil ».
+  void onRegister() {
+    MockSession.login();
+    Navigator.pop(context);
+  }
 
   // ─── Widgets ──────────────────────────────────────────────────────────────
 

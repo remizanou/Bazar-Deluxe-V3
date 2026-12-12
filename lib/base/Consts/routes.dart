@@ -23,6 +23,10 @@ class Routes {
   static const String register = "/register";
   static const String recoverAccount = "/recoverAccount";
 
+  /// Parcours du profil connecté (depuis l'onglet Compte)
+  static const String editProfile = "/editProfile";
+  static const String sessions = "/sessions";
+
   /// Parcours demande de service (fiche service → formulaire → suivi)
   static const String serviceRequest = "/serviceRequest";
   static const String serviceRequestSuccess = "/serviceRequestSuccess";

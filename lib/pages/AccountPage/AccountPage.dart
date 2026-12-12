@@ -4,7 +4,8 @@ import 'package:bazar_deluxe_v3/widgets/Pages/pageWidget.dart';
 import 'package:flutter/widgets.dart';
 
 /// ─── Page Compte (onglet 3 du BottomNavBar) ────────────────────────────────
-/// Profil, statistiques, menu du compte et déconnexion.
+/// Profil connecté (maquette « Mon profil ») : carte vendeur, actions du
+/// profil, accès « Sessions de connexion » et notification de confirmation.
 class AccountPage extends StatefulWidget {
   const AccountPage({super.key});
 

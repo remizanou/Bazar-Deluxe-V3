@@ -2,6 +2,7 @@ import 'package:bazar_deluxe_v3/base/Consts/colors.dart';
 import 'package:bazar_deluxe_v3/base/Consts/routes.dart';
 import 'package:bazar_deluxe_v3/base/Consts/strings.dart';
 import 'package:bazar_deluxe_v3/base/Functions/goTo.dart';
+import 'package:bazar_deluxe_v3/data/mocks/mockAccountData.dart';
 import 'package:bazar_deluxe_v3/pages/AuthPage/AuthFormMixin.dart';
 import 'package:bazar_deluxe_v3/widgets/Buttons/buttonWidget.dart';
 import 'package:flutter/widgets.dart';
@@ -18,14 +19,18 @@ mixin LoginPageMixin<T extends StatefulWidget> on State<T>, AuthFormMixin<T> {
 
   void goToRecover() => GotoReturn(context, Routes.recoverAccount, null);
 
-  /// Connexion (prototype : aucune vérification réelle)
-  void onLogin() => showAuthDemoMessage(authLoginDemo);
+  /// Connexion (prototype) : ouvre la session puis revient à l'onglet Compte,
+  /// qui affiche alors « Mon profil ».
+  void onLogin() {
+    MockSession.login();
+    Navigator.pop(context);
+  }
 
   // ─── Widgets ──────────────────────────────────────────────────────────────
 
   Widget buildPage(BuildContext context) {
     return buildAuthPage(
-      showBack: false,
+      showBack: true,
       badge: authSecureBadge,
       children: [
         const SizedBox(height: 10),
