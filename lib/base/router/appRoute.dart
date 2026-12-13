@@ -10,6 +10,7 @@ import 'package:bazar_deluxe_v3/pages/CartPage/CartPage.dart';
 import 'package:bazar_deluxe_v3/pages/CheckoutPage/CheckoutDeliveryPage.dart';
 import 'package:bazar_deluxe_v3/pages/CheckoutPage/CheckoutPaymentPage.dart';
 import 'package:bazar_deluxe_v3/pages/HomePage/HomePage.dart';
+import 'package:bazar_deluxe_v3/pages/NotificationsPage/NotificationsPage.dart';
 import 'package:bazar_deluxe_v3/pages/OrderDetailPage/OrderDetailPage.dart';
 import 'package:bazar_deluxe_v3/pages/OrdersPage/OrdersPage.dart';
 import 'package:bazar_deluxe_v3/pages/ProductDetailPage/ProductDetailPage.dart';
@@ -58,6 +59,13 @@ class AppRouter {
         );
 
       /// Pages avec retour
+      case NotificationsPage.id:
+        // Notifications ouvertes depuis la cloche (Accueil / Compte)
+        return CustomPageRoute(
+          builder: (_) => const NotificationsPage(),
+          settings: settings,
+        );
+
       case CartPage.id:
         // Panier ouvert depuis l'onglet Activité
         return CustomPageRoute(

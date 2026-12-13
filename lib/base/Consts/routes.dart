@@ -13,6 +13,7 @@ class Routes {
   static const String cart = "/cart";
 
   /// Pages avec retour
+  static const String notifications = "/notifications";
   static const String productDetail = "/productDetail";
   static const String publish = "/publish";
   static const String publishSuccess = "/publishSuccess";

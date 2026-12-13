@@ -2,6 +2,7 @@ import 'package:bazar_deluxe_v3/base/Consts/colors.dart';
 import 'package:bazar_deluxe_v3/base/Consts/routes.dart';
 import 'package:bazar_deluxe_v3/base/Consts/strings.dart';
 import 'package:bazar_deluxe_v3/base/Functions/goTo.dart';
+import 'package:bazar_deluxe_v3/blocs/notificationBloc/notification_store.dart';
 import 'package:bazar_deluxe_v3/data/mocks/mockCategories.dart';
 import 'package:bazar_deluxe_v3/data/mocks/mockHomeData.dart';
 import 'package:bazar_deluxe_v3/data/mocks/mockProducts.dart';
@@ -45,6 +46,9 @@ mixin HomePageMixin<T extends StatefulWidget> on State<T> {
 
   /// Ouvre le panier (onglet du BottomNavBar)
   void goToCart() => Goto(context, Routes.cart);
+
+  /// Ouvre les notifications (page avec retour)
+  void goToNotifications() => GotoReturn(context, Routes.notifications, null);
 
   /// Ouvre la publication d'annonce (page avec retour)
   void goToPublish() => GotoReturn(context, Routes.publish, null);
@@ -142,10 +146,13 @@ mixin HomePageMixin<T extends StatefulWidget> on State<T> {
           onTap: goToCart,
         ),
         const SizedBox(width: 8),
-        ContainerIconButtonWidget(
-          icon: Icons.notifications_none_rounded,
-          onTap: () {},
-          badge: MockHomeData.notificationsCount,
+        ListenableBuilder(
+          listenable: notificationStore,
+          builder: (context, _) => ContainerIconButtonWidget(
+            icon: Icons.notifications_none_rounded,
+            onTap: goToNotifications,
+            badge: notificationStore.unreadCount,
+          ),
         ),
       ],
     );

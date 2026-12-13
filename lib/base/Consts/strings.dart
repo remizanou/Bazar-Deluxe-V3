@@ -387,6 +387,74 @@ const String orderStepPicked = "Colis récupéré";
 const String orderStepShipping = "En cours de livraison";
 const String orderStepDelivered = "Livré";
 
+/// Notifications (page avec retour)
+const String notificationsTitle = "Notifications";
+const String notificationsMarkAll = "Tout lire";
+const String notificationsMarkedAll =
+    "Toutes les notifications ont été marquées comme lues";
+const String notificationsAlreadyRead =
+    "Toutes les notifications sont déjà lues";
+const String notificationsFilterAll = "Tout";
+const String notificationsEmptyTitle = "Aucune notification";
+const String notificationsEmptySubtitle =
+    "Vous êtes à jour dans cette catégorie.";
+const String notificationsPrototypeNote =
+    "Notifications affichées dans le prototype : les notifications push ne sont pas connectées.";
+
+/// Libellés temporels des notifications
+const String notifTimeInstant = "À l'instant";
+const String notifTimeToday = "Aujourd'hui";
+const String notifTimeYesterday = "Hier";
+const String notifTimeMonday = "Lun.";
+const String notifTimeSunday = "Dim.";
+const String notifTimeSaturday = "Sam.";
+
+/// Contenus des notifications (maquette)
+const String notifPaymentRegistered = "Paiement enregistré";
+const String notifPaymentRegisteredDesc =
+    "Le statut de votre paiement est disponible dans le suivi.";
+const String notifOrderConfirmed = "Commande confirmée";
+const String notifOrderConfirmed5334 =
+    "Votre commande BD-5334 a bien été enregistrée.";
+const String notifOrderConfirmed2841 =
+    "Votre commande BD-2841 a bien été enregistrée.";
+const String notifReservationSent = "Demande de réservation envoyée";
+const String notifReservationSentDesc =
+    "Votre demande a été transmise au prestataire.";
+const String notifStatusUpdate = "Mise à jour du statut";
+const String notifStatusUpdateDesc =
+    "Prestation réalisée · consultez le suivi pour plus de détails.";
+const String notifWelcome = "Bienvenue sur Bazar Deluxe";
+const String notifWelcomeDesc =
+    "Votre espace personnel est prêt. Vous pouvez acheter et vendre avec la même compte.";
+const String notifPaymentPending = "Paiement en attente";
+const String notifPaymentPendingDesc =
+    "Retrouvez le statut de votre paiement dans le suivi de commande.";
+const String notifPaymentReminder = "Rappel de paiement";
+const String notifPaymentReminderDesc =
+    "Une échéance de démonstration approche. Consultez le détail de votre commande.";
+const String notifDeliveryUpdate = "Mise à jour de livraison";
+const String notifDeliveryUpdateDesc =
+    "Votre colis est maintenant pris en charge par le livreur.";
+const String notifReservationReceived = "Demande de réservation reçue";
+const String notifReservationReceivedDesc =
+    "Un prestataire doit confirmer la disponibilité du créneau demandé.";
+const String notifNewMessage = "Nouveau message";
+const String notifNewMessageDesc =
+    "Vous avez reçu un message au sujet d'une annonce.";
+const String notifNewQuestion = "Nouvelle question sur votre annonce";
+const String notifNewQuestionDesc =
+    "Un acheteur souhaite obtenir davantage de précisions.";
+const String notifReturnUpdate = "Demande de retour mise à jour";
+const String notifReturnUpdateDesc =
+    "Le statut de votre demande a évolué.";
+const String notifPromoOffer = "Une offre à découvrir";
+const String notifPromoOfferDesc =
+    "Consultez les nouveautés et offres disponibles sur Bazar Deluxe.";
+const String notifFavoriteChanged = "Un favori a évolué";
+const String notifFavoriteChangedDesc =
+    "Un article enregistré peut avoir changé de prix ou être de nouveau disponible.";
+
 /// Divers
 const String leaveTitle = "Quitter ?";
 const String leaveMessage = "Voulez-vous quitter cette page ?";

@@ -2,6 +2,7 @@ import 'package:bazar_deluxe_v3/base/Consts/colors.dart';
 import 'package:bazar_deluxe_v3/base/Consts/routes.dart';
 import 'package:bazar_deluxe_v3/base/Consts/strings.dart';
 import 'package:bazar_deluxe_v3/base/Functions/goTo.dart';
+import 'package:bazar_deluxe_v3/blocs/notificationBloc/notification_store.dart';
 import 'package:bazar_deluxe_v3/data/mocks/mockAccountData.dart';
 import 'package:bazar_deluxe_v3/models/userModel.dart';
 import 'package:bazar_deluxe_v3/widgets/Buttons/ContainerIconButtonWidget.dart';
@@ -24,6 +25,9 @@ mixin AccountPageMixin<T extends StatefulWidget> on State<T> {
   void goToEditProfile() => GotoReturn(context, Routes.editProfile, null);
 
   void goToSessions() => GotoReturn(context, Routes.sessions, null);
+
+  /// Ouvre les notifications (page avec retour)
+  void goToNotifications() => GotoReturn(context, Routes.notifications, null);
 
   /// Action rapide « + » : ouvre le formulaire de publication
   void goToPublish() => GotoReturn(context, Routes.publish, null);
@@ -235,16 +239,19 @@ mixin AccountPageMixin<T extends StatefulWidget> on State<T> {
             ),
           ),
         ),
-        ContainerIconButtonWidget(
-          icon: Icons.notifications_none_rounded,
-          height: 42,
-          width: 42,
-          iconSize: 22,
-          color: textColor,
-          backgroundColor: whiteColor,
-          borderColor: borderColor,
-          badge: MockAccountData.unreadMessages,
-          onTap: () => showMessage(comingSoon),
+        ListenableBuilder(
+          listenable: notificationStore,
+          builder: (context, _) => ContainerIconButtonWidget(
+            icon: Icons.notifications_none_rounded,
+            height: 42,
+            width: 42,
+            iconSize: 22,
+            color: textColor,
+            backgroundColor: whiteColor,
+            borderColor: borderColor,
+            badge: notificationStore.unreadCount,
+            onTap: goToNotifications,
+          ),
         ),
       ],
     );
