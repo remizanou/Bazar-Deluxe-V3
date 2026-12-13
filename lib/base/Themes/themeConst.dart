@@ -168,8 +168,8 @@ class TAppTheme {
     ),
 
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: whiteColor,
-      contentTextStyle: TTextTheme.darkTextTheme.bodyMedium,
+      backgroundColor: darkColor,
+      contentTextStyle: TTextTheme.darkTextTheme.bodyMedium!.copyWith(color: whiteColor),
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     ),

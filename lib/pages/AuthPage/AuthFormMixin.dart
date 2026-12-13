@@ -57,10 +57,10 @@ mixin AuthFormMixin<T extends StatefulWidget> on State<T> {
     String? badge,
     required List<Widget> children,
   }) {
-    return Scaffold(
-      backgroundColor: bgColor,
-      body: SafeArea(
-        child: Column(
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: bgColor,
+        body: Column(
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),

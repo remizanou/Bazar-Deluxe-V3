@@ -39,17 +39,15 @@ class PageWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: bgColor,
-      appBar: appBar,
-      extendBodyBehindAppBar: extendBodyBehindAppBar,
-      body: SafeArea(
-        top: appBar == null,
-        bottom: false,
-        child: body,
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: bgColor,
+        appBar: appBar,
+        extendBodyBehindAppBar: extendBodyBehindAppBar,
+        body: body,
+        floatingActionButton: floatingButton,
+        bottomNavigationBar: BottomNavBarWidget(currentIndex: bottomNavBarIndex),
       ),
-      floatingActionButton: floatingButton,
-      bottomNavigationBar: BottomNavBarWidget(currentIndex: bottomNavBarIndex),
     );
   }
 }
