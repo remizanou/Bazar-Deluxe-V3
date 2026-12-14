@@ -129,15 +129,15 @@ mixin HomePageMixin<T extends StatefulWidget> on State<T> {
                   color: textColor,
                 ),
               ),
-              Text(
-                "Lomé, Togo",
-                style: TextStyle(
-                  fontFamily: "Manrope",
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w500,
-                  color: hintColor,
-                ),
-              ),
+              // Text(
+              //   "Lomé, Togo",
+              //   style: TextStyle(
+              //     fontFamily: "Manrope",
+              //     fontSize: 11.5,
+              //     fontWeight: FontWeight.w500,
+              //     color: hintColor,
+              //   ),
+              // ),
             ],
           ),
         ),
