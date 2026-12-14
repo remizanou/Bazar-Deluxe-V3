@@ -398,8 +398,8 @@ const String notificationsFilterAll = "Tout";
 const String notificationsEmptyTitle = "Aucune notification";
 const String notificationsEmptySubtitle =
     "Vous êtes à jour dans cette catégorie.";
-const String notificationsPrototypeNote =
-    "Notifications affichées dans le prototype : les notifications push ne sont pas connectées.";
+// const String notificationsPrototypeNote =
+//     "Notifications affichées dans le prototype : les notifications push ne sont pas connectées.";
 
 /// Libellés temporels des notifications
 const String notifTimeInstant = "À l'instant";

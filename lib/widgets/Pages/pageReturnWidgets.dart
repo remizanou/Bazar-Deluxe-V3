@@ -87,51 +87,54 @@ class PageReturnWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color barColor = headColor ?? whiteColor;
 
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: bgColor,
-        drawer: drawer,
-        resizeToAvoidBottomInset: resizeToAvoidBottomInset,
-        appBar: AppBar(
-          backgroundColor: barColor,
-          foregroundColor: _foreColor,
-          elevation: 0,
-          scrolledUnderElevation: 0,
-          leadingWidth: showBackLabel ? 104 : 64,
-          leading: _BackButton(
-            showLabel: showBackLabel,
-            color: _foreColor,
-            returnConfirmation: returnConfirmation ?? false,
-            returnAction: returnAction,
-            backAction: backAction,
-          ),
-          title: titleWidget ??
-              Text(
-                title ?? "",
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TitleLarge(context).copyWith(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 18,
-                  color: _foreColor,
-                ),
-              ),
-          titleSpacing: 0,
-          centerTitle: false,
-          actions: [
-            ...?actions,
-            iconButton ?? trailing ?? const SizedBox.shrink(),
-          ],
-          actionsPadding: EdgeInsets.only(right: 20),
+    /// ─── Mode Edge-to-Edge ─────────────────────────────────────────────────
+    /// Pas de SafeArea autour du Scaffold : la barre (AppBar) s'étend jusqu'en
+    /// haut de l'écran, derrière la barre d'état (heure, réseau, Wi-Fi,
+    /// batterie), comme sur WhatsApp. L'AppBar gère elle-même l'espace des
+    /// icônes système, et le SafeArea interne protège le contenu en bas.
+    return Scaffold(
+      backgroundColor: bgColor,
+      drawer: drawer,
+      resizeToAvoidBottomInset: resizeToAvoidBottomInset,
+      appBar: AppBar(
+        backgroundColor: barColor,
+        foregroundColor: _foreColor,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        leadingWidth: showBackLabel ? 104 : 64,
+        leading: _BackButton(
+          showLabel: showBackLabel,
+          color: _foreColor,
+          returnConfirmation: returnConfirmation ?? false,
+          returnAction: returnAction,
+          backAction: backAction,
         ),
-        floatingActionButton: floatingButton,
-        bottomNavigationBar: bottomNavigationBar,
-        body: SafeArea(
-          top: false,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: paddingHorizontal ?? 16),
-            child: body,
-          ),
+        title: titleWidget ??
+            Text(
+              title ?? "",
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TitleLarge(context).copyWith(
+                fontWeight: FontWeight.w700,
+                fontSize: 18,
+                color: _foreColor,
+              ),
+            ),
+        titleSpacing: 0,
+        centerTitle: false,
+        actions: [
+          ...?actions,
+          iconButton ?? trailing ?? const SizedBox.shrink(),
+        ],
+        actionsPadding: EdgeInsets.only(right: 20),
+      ),
+      floatingActionButton: floatingButton,
+      bottomNavigationBar: bottomNavigationBar,
+      body: SafeArea(
+        top: false,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: paddingHorizontal ?? 16),
+          child: body,
         ),
       ),
     );

@@ -68,7 +68,7 @@ mixin NotificationsPageMixin<T extends StatefulWidget> on State<T> {
           buildCategories(context),
           const SizedBox(height: 14),
           Expanded(child: buildList(context)),
-          buildPrototypeNote(context),
+          // buildPrototypeNote(context),
         ],
       ),
     );
@@ -245,20 +245,20 @@ mixin NotificationsPageMixin<T extends StatefulWidget> on State<T> {
   }
 
   /// Note de bas de page : les notifications push ne sont pas connectées
-  Widget buildPrototypeNote(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.only(top: 6, bottom: 10),
-      child: Text(
-        notificationsPrototypeNote,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          fontFamily: "Manrope",
-          fontSize: 11,
-          fontWeight: FontWeight.w500,
-          color: hintColor,
-          height: 1.4,
-        ),
-      ),
-    );
-  }
+  // Widget buildPrototypeNote(BuildContext context) {
+  //   return const Padding(
+  //     padding: EdgeInsets.only(top: 6, bottom: 10),
+  //     child: Text(
+  //       notificationsPrototypeNote,
+  //       textAlign: TextAlign.center,
+  //       style: TextStyle(
+  //         fontFamily: "Manrope",
+  //         fontSize: 11,
+  //         fontWeight: FontWeight.w500,
+  //         color: hintColor,
+  //         height: 1.4,
+  //       ),
+  //     ),
+  //   );
+  // }
 }

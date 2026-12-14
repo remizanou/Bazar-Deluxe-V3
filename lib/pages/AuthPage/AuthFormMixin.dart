@@ -57,10 +57,12 @@ mixin AuthFormMixin<T extends StatefulWidget> on State<T> {
     String? badge,
     required List<Widget> children,
   }) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: bgColor,
-        body: Column(
+    return Scaffold(
+      backgroundColor: bgColor,
+      // SafeArea à l'intérieur du Scaffold (mode Edge-to-Edge) : le fond de la
+      // page s'étend derrière la barre d'état, le contenu reste en dessous.
+      body: SafeArea(
+        child: Column(
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
